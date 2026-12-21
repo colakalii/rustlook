@@ -3,7 +3,7 @@
 use crate::document::{DocKind, ItemDocument};
 use crate::html_text::html_to_text;
 use crate::ports::DocRef;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::Row;
 use storage_sync::Storage;
 

@@ -10,8 +10,8 @@
 //!   için UI yalnız görünür ve etkilenen sorguyu yeniden çalıştırır; olay
 //!   kanalı taşarsa ([`QueryKey::All`]) her şey yenilenir, veri kaybolmaz.
 
-use outlook_core::SystemEvent;
-use outlook_core::ids::{AccountId, AddressBookId, CalendarId, FolderId, MessageId, TaskListId};
+use rustlook_core::SystemEvent;
+use rustlook_core::ids::{AccountId, AddressBookId, CalendarId, FolderId, MessageId, TaskListId};
 use serde::{Deserialize, Serialize};
 use tokio::sync::watch;
 

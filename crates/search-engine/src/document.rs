@@ -1,7 +1,7 @@
 //! İndekslenecek belge.
 
 use crate::schema::SearchSchema;
-use outlook_core::ids::MessageId;
+use rustlook_core::ids::MessageId;
 use tantivy::{DateTime, TantivyDocument};
 
 /// Belge türü (`search_documents.doc_kind`). Ekler kendi e-postalarının

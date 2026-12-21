@@ -9,8 +9,8 @@
 use super::{Applied, OpContext, RecoveryReport, WriteOutcome};
 use crate::db::codec::get;
 use crate::error::db_err;
-use outlook_core::DomainResult;
-use outlook_core::ids::SyncRunId;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::SyncRunId;
 use sqlx::SqliteConnection;
 
 pub(super) async fn recover(conn: &mut SqliteConnection, ctx: &OpContext) -> DomainResult<Applied> {

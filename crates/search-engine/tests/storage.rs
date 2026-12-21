@@ -3,16 +3,16 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::model::{
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::model::{
     AccountKind, AuthKind, BodyState, EmailAddress, FlagChange, FolderRole, Importance, MessageFlags, NewAccount,
     NewAttachment, NewFolder, NewMessage, RecipientKind,
 };
-use outlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
+use rustlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
 use search_engine::extract::{ExtractLimits, ExtractionWorker};
 use search_engine::indexer::{Indexer, IndexerConfig};
-use outlook_core::secret::Secret;
+use rustlook_core::secret::Secret;
 use search_engine::extract::prepare_temp_dir;
 use search_engine::{IndexKey, QueryContext, SearchEngine, SearchEngineConfig, SearchRequest};
 use std::sync::Arc;
@@ -74,7 +74,7 @@ async fn env() -> Env {
 }
 
 impl Env {
-    async fn blob(&self, text: &str) -> outlook_core::model::BlobHash {
+    async fn blob(&self, text: &str) -> rustlook_core::model::BlobHash {
         self.storage.store_blob(std::io::Cursor::new(text.as_bytes().to_vec())).await.unwrap().hash
     }
 

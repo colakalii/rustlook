@@ -3,7 +3,7 @@
 use super::super::PstItem;
 use super::super::props::{PSETID_COMMON, PSETID_NOTE, PSETID_TASK};
 use super::plain_body;
-use outlook_core::model::{TaskPriority, TaskStatus};
+use rustlook_core::model::{TaskPriority, TaskStatus};
 
 /// Dönüştürülmüş görev.
 #[derive(Debug, Clone, PartialEq, Eq)]

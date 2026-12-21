@@ -3,9 +3,9 @@
 use super::{normalize_address, position, required};
 use crate::db::ops::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AddressBookId, ContactGroupId};
-use outlook_core::model::ContactGroup;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AddressBookId, ContactGroupId};
+use rustlook_core::model::ContactGroup;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Bir gruptaki en fazla üye.

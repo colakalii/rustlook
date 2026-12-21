@@ -9,10 +9,10 @@
 
 use super::{BACKUP_EXTENSION, BackupInfo, create_backup_with};
 use crate::storage::Storage;
-use outlook_core::model::{BackupRunStatus, BackupSchedule};
-use outlook_core::ports::{Clock, KeyProvider};
-use outlook_core::secret::{SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{BackupRunStatus, BackupSchedule};
+use rustlook_core::ports::{Clock, KeyProvider};
+use rustlook_core::secret::{SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -20,7 +20,9 @@ use tokio::sync::Notify;
 use tokio_util::sync::CancellationToken;
 
 /// Otomatik yedek dosya adlarının ön eki (yalnız bu dosyalar budanır).
-pub const AUTO_PREFIX: &str = "outlookrust-auto-";
+pub const AUTO_PREFIX: &str = "rustlook-auto-";
+/// Prefix used by versions before 0.5.0; such backups are still pruned.
+const LEGACY_AUTO_PREFIX: &str = "outlookrust-auto-";
 const HOUR_MS: i64 = 3_600_000;
 /// Ayar yokken / kapalıyken yeniden bakma aralığı.
 const IDLE_RECHECK: Duration = Duration::from_secs(15 * 60);
@@ -89,7 +91,7 @@ impl BackupScheduler {
             if passphrase.chars().count() < super::MIN_PASSPHRASE_CHARS {
                 return Err(DomainError::Validation(format!("yedek parolası en az {} karakter olmalı", super::MIN_PASSPHRASE_CHARS)));
             }
-            self.secrets.set(&key, &outlook_core::secret::Secret::from_text(passphrase)).await?;
+            self.secrets.set(&key, &rustlook_core::secret::Secret::from_text(passphrase)).await?;
         } else if schedule.enabled && self.secrets.get(&key).await?.is_none() {
             // Yalnız açık otomatik yedek parola ister; kapatmak için parola gerekmez.
             return Err(DomainError::Validation("otomatik yedek için bir yedek parolası belirleyin".into()));
@@ -206,7 +208,7 @@ fn io_err(context: &'static str) -> impl Fn(std::io::Error) -> DomainError {
     move |e| DomainError::Storage { context, message: e.to_string(), transient: false }
 }
 
-/// `outlookrust-auto-20271231-235959.olrbak` (UTC; ada göre sıralama = zamana göre).
+/// `rustlook-auto-20271231-235959.olrbak` (UTC; ada göre sıralama = zamana göre).
 fn file_name(now_ms: i64) -> DomainResult<String> {
     let at = chrono::DateTime::from_timestamp_millis(now_ms).ok_or_else(|| DomainError::Validation("geçersiz saat".into()))?;
     Ok(format!("{AUTO_PREFIX}{}.{BACKUP_EXTENSION}", at.format("%Y%m%d-%H%M%S")))
@@ -218,7 +220,7 @@ async fn prune(dir: &Path, keep: usize) -> DomainResult<Vec<PathBuf>> {
     let mut backups = Vec::new();
     while let Some(entry) = entries.next_entry().await.map_err(io_err("yedek klasörü"))? {
         let name = entry.file_name().to_string_lossy().into_owned();
-        if name.starts_with(AUTO_PREFIX) && name.ends_with(&format!(".{BACKUP_EXTENSION}")) {
+        if (name.starts_with(AUTO_PREFIX) || name.starts_with(LEGACY_AUTO_PREFIX)) && name.ends_with(&format!(".{BACKUP_EXTENSION}")) {
             backups.push(entry.path());
         }
     }

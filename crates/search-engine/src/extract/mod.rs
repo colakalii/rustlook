@@ -21,8 +21,8 @@ pub mod worker;
 pub use worker::{ExtractionReport, ExtractionResult, ExtractionStore, ExtractionWorker, PendingExtraction};
 
 use crate::error;
-use outlook_core::ports::BoxedAsyncRead;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::BoxedAsyncRead;
+use rustlook_core::{DomainError, DomainResult};
 use std::path::{Path, PathBuf};
 use tokio::io::AsyncWriteExt;
 

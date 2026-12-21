@@ -6,8 +6,8 @@
 //! akışla yazmalıdır ([`ParsedContact::photo_base64`]).
 
 use crate::contentline::{ContentLine, LineLimits, LineWriter, escape, param_value, parse_lines, split_components};
-use outlook_core::model::{ContactEmail, ContactPhone, ContactRecord};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{ContactEmail, ContactPhone, ContactRecord};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Ayrıştırılmış kişi ve depoya yazılmayan ek veriler.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

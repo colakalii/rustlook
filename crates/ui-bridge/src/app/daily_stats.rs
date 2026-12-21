@@ -11,8 +11,8 @@
 //!   koymaz). Bülten/liste postaları (`List-Unsubscribe`) ve `noreply`
 //!   adreslerinden gelenler yanıt beklemez.
 
-use outlook_core::ids::{AccountId, MessageId};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, MessageId};
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use sqlx::Row;
 use std::collections::{HashMap, HashSet};

@@ -6,9 +6,9 @@
 mod common;
 
 use common::{Harness, T0};
-use outlook_core::DomainError;
-use outlook_core::model::FolderRole;
-use outlook_core::ports::{ManualClock, StaticKeyProvider};
+use rustlook_core::DomainError;
+use rustlook_core::model::FolderRole;
+use rustlook_core::ports::{ManualClock, StaticKeyProvider};
 use std::sync::Arc;
 use storage_sync::Storage;
 use storage_sync::backup::{create_backup_with, is_backup_file, restore_backup, verify_backup};

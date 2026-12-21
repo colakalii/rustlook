@@ -1,7 +1,7 @@
 //! # mail-protocols
 //!
 //! E-posta sunucularıyla konuşan katman. Depoya yalnızca
-//! [`outlook_core::ports::MailSyncStore`] portu üzerinden erişir; her ağ
+//! [`rustlook_core::ports::MailSyncStore`] portu üzerinden erişir; her ağ
 //! servisi kendi trait'inin arkasındadır ve sahte uygulamalarla test edilir.
 //!
 //! - [`net`]: TLS (aws-lc-rs, özel kök CA), HTTP `CONNECT`/SOCKS5 proxy, bağlantı kurucu, HTTP istemcisi.

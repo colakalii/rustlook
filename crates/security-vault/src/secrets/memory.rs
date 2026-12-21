@@ -1,7 +1,7 @@
 //! Bellek içi kasa: testler ve kalıcılık istemeyen geçici oturumlar için.
 
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::Mutex;
 use zeroize::Zeroizing;

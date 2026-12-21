@@ -5,8 +5,8 @@
 //! gerekirdi). Arama, aday e-postaların durumunu [`MessageStateSource`] ile
 //! toplu okuyup bu filtreleri bellekte uygular.
 
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
 use std::collections::HashMap;
 
 /// Bir e-postanın aramaya konu olan değişken durumu.

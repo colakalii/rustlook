@@ -14,7 +14,7 @@ use super::lexer::Tok;
 use super::values::{parse_duration, parse_size, parse_span};
 use super::QueryContext;
 use crate::state::{StateExpr, fold};
-use outlook_core::DomainError;
+use rustlook_core::DomainError;
 
 /// İç içe parantez derinliği üst sınırı.
 const MAX_DEPTH: usize = 16;

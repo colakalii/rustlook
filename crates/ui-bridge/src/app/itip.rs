@@ -8,9 +8,9 @@
 
 use super::compose::{self, Sender};
 use super::outbox::{Outbox, Outgoing};
-use outlook_core::ids::{EventId, MessageId};
-use outlook_core::ports::{BoxedAsyncRead, Clock};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{EventId, MessageId};
+use rustlook_core::ports::{BoxedAsyncRead, Clock};
+use rustlook_core::{DomainError, DomainResult};
 use pim_core::itip::{ItipResponse, ItipService, Response};
 use pim_core::store;
 use std::sync::Arc;

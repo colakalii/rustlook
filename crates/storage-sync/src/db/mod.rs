@@ -14,9 +14,9 @@ mod import_reads;
 mod sync_reads;
 pub mod writer;
 
-use outlook_core::config::StorageConfig;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::config::StorageConfig;
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use zeroize::Zeroizing;
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqliteSynchronous};
 use std::path::Path;

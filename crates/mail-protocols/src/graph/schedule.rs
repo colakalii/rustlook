@@ -5,7 +5,7 @@
 
 use super::client::GraphClient;
 use crate::availability::{AttendeeAvailability, AvailabilityService, AvailabilityWindow, BusyStatus, format_utc, parse_utc};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use serde::Deserialize;
 
 /// Tek istekteki en fazla kişi.

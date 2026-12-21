@@ -6,8 +6,8 @@
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use std::fmt;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 

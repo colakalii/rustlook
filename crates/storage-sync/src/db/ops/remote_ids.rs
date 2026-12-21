@@ -6,9 +6,9 @@ use super::remote::delete_messages;
 use super::{Applied, OpContext, WriteOutcome, thread};
 use crate::db::codec::get;
 use crate::error::{db_err, json_err};
-use outlook_core::ids::{AccountId, FolderId, MessageId, ThreadId};
-use outlook_core::model::{CursorKind, RemoteItemUpdate};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, FolderId, MessageId, ThreadId};
+use rustlook_core::model::{CursorKind, RemoteItemUpdate};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 use std::collections::BTreeSet;
 

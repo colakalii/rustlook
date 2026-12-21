@@ -2,8 +2,8 @@
 
 use super::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::model::{BackupRunStatus, BackupSchedule};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{BackupRunStatus, BackupSchedule};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::SqliteConnection;
 
 /// Ayarı yazar (son çalışma bilgisi korunur).

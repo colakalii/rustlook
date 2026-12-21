@@ -10,10 +10,10 @@ use super::api::{DeltaNext, GraphApi, GraphFolder};
 use crate::cloud::{RemoteFolder, apply_remote_folders};
 use crate::ingest::{RemoteMeta, ingest_full};
 use futures::StreamExt;
-use outlook_core::ids::AccountId;
-use outlook_core::model::{CursorKind, FolderRole, NewMessage, RemoteItemUpdate, SyncFolder};
-use outlook_core::ports::{Clock, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::{CursorKind, FolderRole, NewMessage, RemoteItemUpdate, SyncFolder};
+use rustlook_core::ports::{Clock, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::ParseLimits;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -184,7 +184,7 @@ impl GraphSynchronizer {
                 Err(error) => return Err(error),
             };
             report.pages += 1;
-            let received: HashMap<String, (outlook_core::model::MessageFlags, Option<i64>)> = page
+            let received: HashMap<String, (rustlook_core::model::MessageFlags, Option<i64>)> = page
                 .changed
                 .iter()
                 .map(|item| (item.id.clone(), (item.flags, item.received_at)))
@@ -229,7 +229,7 @@ impl GraphSynchronizer {
         &self,
         api: &dyn GraphApi,
         ids: &[String],
-        received: &HashMap<String, (outlook_core::model::MessageFlags, Option<i64>)>,
+        received: &HashMap<String, (rustlook_core::model::MessageFlags, Option<i64>)>,
         report: &mut GraphFolderReport,
     ) -> (Vec<NewMessage>, Option<DomainError>) {
         let now = self.clock.now_ms();

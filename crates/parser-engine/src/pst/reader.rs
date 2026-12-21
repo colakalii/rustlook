@@ -7,7 +7,7 @@
 
 use super::props::{NamedId, PS_MAPI, PS_PUBLIC_STRINGS, PropBag, PropSet, PropValue, decode_codepage, filetime_to_unix_ms};
 use super::{PstAttachment, PstAttachmentData, PstEvent, PstFolderInfo, PstItem, PstReadOptions, PstStoreInfo, PstSummary};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use outlook_pst::ltp::prop_context::PropertyValue;
 use outlook_pst::ltp::table_context::TableContext;
 use outlook_pst::messaging::attachment::{AnsiAttachment, Attachment, AttachmentData, UnicodeAttachment};

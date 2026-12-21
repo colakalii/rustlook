@@ -1,9 +1,9 @@
 //! Sunucu klasör ağacını yerel klasörlere eşleme (Graph ve EWS ortak).
 
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{FolderRole, NewFolder};
-use outlook_core::ports::MailSyncStore;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{FolderRole, NewFolder};
+use rustlook_core::ports::MailSyncStore;
 use std::collections::HashMap;
 
 /// Sunucudan gelen tek klasör.

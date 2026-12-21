@@ -14,7 +14,7 @@ pub use loopback::LoopbackRedirect;
 pub use oauth::{AuthorizationRequest, OAuthFlow, OAuthProvider, TokenSet};
 pub use token::{AccessTokenSource, OAuthTokenManager, StaticToken};
 
-use outlook_core::secret::Secret;
+use rustlook_core::secret::Secret;
 use std::fmt;
 use std::sync::Arc;
 

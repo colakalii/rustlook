@@ -6,11 +6,11 @@
 mod common;
 
 use common::{Harness, T0, message};
-use outlook_core::model::{
+use rustlook_core::model::{
     AppendPayload, BlobHash, CommandResult, CursorKind, FolderRole, MessageFlags, NewCommand, NewMessage, OpKind,
     RemoteItemUpdate, SendPayload, TargetKind,
 };
-use outlook_core::ports::MailSyncStore;
+use rustlook_core::ports::MailSyncStore;
 
 fn remote(id: &str, received_at: i64, message_id: &str) -> NewMessage {
     NewMessage {

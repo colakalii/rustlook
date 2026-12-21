@@ -4,9 +4,9 @@
 use crate::db::codec::{get, get_enum};
 use crate::error::db_err;
 use crate::storage::Storage;
-use outlook_core::ids::{AccountId, CategoryId, FolderId, MessageId, RuleId};
-use outlook_core::model::{BlobHash, EmailAddress};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, CategoryId, FolderId, MessageId, RuleId};
+use rustlook_core::model::{BlobHash, EmailAddress};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use rules_engine::{
     ActionPlan, BodyText, Condition, ConditionField, Direction, MailFacts, MatchMode, Operator, PriorApplication,
     Rule, RuleAction, RuleActionKind, RuleRunner, RuleStore, RunOutcome, parse_header_block,

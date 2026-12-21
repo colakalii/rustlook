@@ -3,10 +3,10 @@
 //! ayrı blob'lara yazılır. Hiçbir aşamada ileti bütünüyle bellekte durmaz.
 
 use super::blob_sink::BlobSink;
-use outlook_core::DomainResult;
-use outlook_core::ids::MessageId;
-use outlook_core::model::{BlobHash, BlobRef, BodyState, MessageFlags, NewAttachment, NewMessage, RecipientKind};
-use outlook_core::ports::{BoxedAsyncRead, MailSyncStore};
+use rustlook_core::DomainResult;
+use rustlook_core::ids::MessageId;
+use rustlook_core::model::{BlobHash, BlobRef, BodyState, MessageFlags, NewAttachment, NewMessage, RecipientKind};
+use rustlook_core::ports::{BoxedAsyncRead, MailSyncStore};
 use parser_engine::ParseLimits;
 use parser_engine::mime::{ParsedMessage, PartSink, SinkPart, parse_message};
 use std::sync::Arc;

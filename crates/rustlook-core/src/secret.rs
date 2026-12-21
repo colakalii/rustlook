@@ -78,7 +78,7 @@ impl PartialEq for Secret {
 
 impl Eq for Secret {}
 
-/// Kasadaki bir girdinin adresi: servis + ad (ör. `outlookrust` + `account/<id>/password`).
+/// Kasadaki bir girdinin adresi: servis + ad (ör. `rustlook` + `account/<id>/password`).
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct SecretKey {
     service: String,
@@ -155,7 +155,7 @@ mod tests {
 
     #[test]
     fn secret_key_validation() {
-        assert!(SecretKey::new("outlookrust", "account/1/password").is_ok());
+        assert!(SecretKey::new("rustlook", "account/1/password").is_ok());
         assert!(SecretKey::new("", "x").is_err());
         assert!(SecretKey::new("s", "a\nb").is_err());
         assert!(SecretKey::new("s", "x".repeat(256)).is_err());

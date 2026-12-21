@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-outlook-core.workspace = true
+rustlook-core.workspace = true
 mail-parser.workspace = true
 mail-builder.workspace = true
 icalendar.workspace = true

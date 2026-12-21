@@ -7,7 +7,7 @@
 //! - [`db::ops`]: yazıcının uyguladığı işlemler (hesap, klasör, e-posta, konuşma, kuyruk, blob, kurtarma),
 //! - [`blob`]: zstd + AES-256-GCM + HMAC-SHA-256 akış tabanlı blob deposu,
 //! - [`queue`]: çevrimdışı komut kuyruğunun saf kuralları (geri çekilme, birleştirme anahtarları),
-//! - [`outlook_core::ports::MailSyncStore`] uygulaması: protokol motorlarının depo cephesi,
+//! - [`rustlook_core::ports::MailSyncStore`] uygulaması: protokol motorlarının depo cephesi,
 //! - [`RuleDispatcher`] ve [`rules_engine::RuleStore`] uygulaması: kural motorunun depo cephesi,
 //! - [`backup`]: parolayla şifrelenmiş tam yedek paketi (oluşturma, doğrulama, geri yükleme),
 //! - [`Storage`]: hepsini açan, kurtarmayı çalıştıran ve kapatan cephe.

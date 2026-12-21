@@ -4,7 +4,7 @@
 //! Sonuçlar UTC milisaniyedir; kişi bazında hata (ör. dış alan adı, izin
 //! yok) tüm isteği düşürmez, o kişinin `error` alanına yazılır.
 
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 
 /// Dönem durumu.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

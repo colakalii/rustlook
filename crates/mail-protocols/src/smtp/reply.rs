@@ -1,6 +1,6 @@
 //! SMTP yanıtları (RFC 5321 §4.2) ve gelişmiş durum kodları (RFC 3463).
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncReadExt};
 
 /// Tek yanıt satırının üst sınırı (RFC 5321: 512; geniş tutuldu).

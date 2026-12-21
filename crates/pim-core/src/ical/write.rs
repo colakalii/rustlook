@@ -6,7 +6,7 @@ use super::time::{format_utc, time_property, write_vtimezone};
 use crate::contentline::{LineWriter, escape, param_value};
 use chrono::Datelike;
 use chrono_tz::Tz;
-use outlook_core::model::{
+use rustlook_core::model::{
     AttendeeRole, AttendeeStatus, EventAttendee, EventRecord, EventStatus, EventVisibility, ShowAs, TaskPriority,
     TaskRecord, TaskStatus,
 };

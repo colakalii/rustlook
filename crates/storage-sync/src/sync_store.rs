@@ -2,13 +2,13 @@
 //! yalnızca bu cephe üzerinden erişir.
 
 use crate::storage::Storage;
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, CommandId, FolderId, MessageId};
-use outlook_core::model::{
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, CommandId, FolderId, MessageId};
+use rustlook_core::model::{
     BlobHash, BlobRef, CommandResult, CommandState, CursorKind, FolderSyncState, LeasedCommand, NewFolder,
     NewMessage, OpKind, Pop3Seen, RemoteFlagUpdate, RemoteItemUpdate, RemoteLocation, SyncFolder,
 };
-use outlook_core::ports::{BoxedAsyncRead, MailSyncStore};
+use rustlook_core::ports::{BoxedAsyncRead, MailSyncStore};
 
 #[async_trait::async_trait]
 impl MailSyncStore for Storage {

@@ -6,12 +6,12 @@ use crate::ical::{self, IcalTime, ParseOptions};
 use crate::reminders;
 use crate::store;
 use chrono_tz::Tz;
-use outlook_core::ids::{CalendarId, EventId, MessageId, TaskId, TaskListId};
-use outlook_core::model::{
+use rustlook_core::ids::{CalendarId, EventId, MessageId, TaskId, TaskListId};
+use rustlook_core::model::{
     EventRecord, EventStatus, EventVisibility, MyResponse, ReminderTarget, ShowAs, TaskPriority, TaskRecord, TaskStatus,
 };
-use outlook_core::ports::Clock;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::Clock;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::Arc;
 use storage_sync::Storage;

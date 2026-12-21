@@ -3,9 +3,9 @@
 use super::{dirty, link_categories, normalize_address, required};
 use crate::db::ops::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, CalendarId, EventId};
-use outlook_core::model::{EventInstance, EventRecord, NewCalendar};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, CalendarId, EventId};
+use rustlook_core::model::{EventInstance, EventRecord, NewCalendar};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Etkinlik başına en fazla açılmış oluşum (önbellek şişmesine karşı).

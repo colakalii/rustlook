@@ -11,6 +11,7 @@
 
 mod data_location;
 mod language;
+mod legacy_dirs;
 mod local_update;
 mod shell_settings;
 
@@ -18,10 +19,10 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use anyhow::Context as _;
-use outlook_core::SystemEvent;
-use outlook_core::config::StorageConfig;
-use outlook_core::ports::{Clock, KeyProvider, SystemClock};
-use outlook_core::secret::SecretStore;
+use rustlook_core::SystemEvent;
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ports::{Clock, KeyProvider, SystemClock};
+use rustlook_core::secret::SecretStore;
 use search_engine::{IndexKey, SearchEngine, SearchEngineConfig};
 use security_vault::keys::VaultKeyProvider;
 use security_vault::secrets::KeyringSecretStore;
@@ -711,7 +712,7 @@ fn start_core(app: &tauri::AppHandle, root: PathBuf) {
                 opener
                     .opener()
                     .open_url(url, None::<&str>)
-                    .map_err(|e| outlook_core::DomainError::Validation(format!("tarayıcı açılamadı: {e}")))
+                    .map_err(|e| rustlook_core::DomainError::Validation(format!("tarayıcı açılamadı: {e}")))
             }));
             runtime.accounts().set_sync_interval(Some(app.state::<SettingsFile>().get().sync_minutes));
             Arc::new(runtime)
@@ -732,7 +733,7 @@ fn start_core(app: &tauri::AppHandle, root: PathBuf) {
             match events.recv().await {
                 Ok(event) => {
                     // Anımsatıcı çaldı: Outlook gibi pencere öne gelir (tepsideyse açılır).
-                    if matches!(event, UiEvent::Changed(outlook_core::SystemEvent::ReminderFired { .. })) {
+                    if matches!(event, UiEvent::Changed(rustlook_core::SystemEvent::ReminderFired { .. })) {
                         show_main(&handle);
                         if let Some(window) = handle.get_webview_window("main") {
                             let _ = window.request_user_attention(Some(tauri::UserAttentionType::Critical));
@@ -798,6 +799,8 @@ async fn compose(root: PathBuf) -> anyhow::Result<AppRuntime> {
 }
 
 fn main() -> anyhow::Result<()> {
+    // Before 0.5.0 the app folders were named after the old identifier; move them first.
+    let migration = legacy_dirs::migrate();
     let app = tauri::Builder::default()
         // Aynı veritabanını iki süreç açmasın: ikinci açılış mevcut pencereyi öne getirir.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
@@ -849,9 +852,12 @@ fn main() -> anyhow::Result<()> {
                 let _ = window.hide();
             }
         })
-        .setup(|app| {
+        .setup(move |app| {
             let default_root = app.path().app_data_dir()?;
             init_logging(&default_root);
+            for line in &migration {
+                tracing::info!(%line, "app folder migration");
+            }
             app.manage(SettingsFile::load(&app.path().app_config_dir()?));
             app.manage(MoveStatus(Mutex::new(MoveView { state: "idle", ..MoveView::default() })));
             restore_window(app);

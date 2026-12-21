@@ -23,9 +23,9 @@
 
 use aws_lc_rs::aead::{AES_256_GCM, Aad, LessSafeKey, NONCE_LEN, Nonce, UnboundKey};
 use hmac::{Hmac, KeyInit, Mac};
-use outlook_core::ids::AccountId;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::AccountId;
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use sha2::Sha256;
 use std::collections::VecDeque;
 use std::io::{self, Write};

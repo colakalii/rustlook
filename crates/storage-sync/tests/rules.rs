@@ -6,12 +6,12 @@
 mod common;
 
 use common::{T0, config, message, test_keys};
-use outlook_core::SystemEvent;
-use outlook_core::ids::{AccountId, CategoryId, FolderId, MessageId};
-use outlook_core::model::{
+use rustlook_core::SystemEvent;
+use rustlook_core::ids::{AccountId, CategoryId, FolderId, MessageId};
+use rustlook_core::model::{
     AccountKind, AuthKind, EmailAddress, FolderRole, Importance, NewAccount, NewFolder, RecipientKind,
 };
-use outlook_core::ports::ManualClock;
+use rustlook_core::ports::ManualClock;
 use rules_engine::{
     Condition, ConditionField as F, Direction, Operator as O, Rule, RuleAction, RuleRunner, RuleStore, RunOutcome,
 };

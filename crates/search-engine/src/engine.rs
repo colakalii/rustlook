@@ -6,8 +6,8 @@ use crate::index::{AccountIndex, Candidate, IndexKey, IndexOp, ItemCandidate, So
 use crate::query::{CompileOptions, ParsedQuery, QueryContext, parse_query, to_tantivy};
 use crate::schema::SearchSchema;
 use crate::state::{MessageState, MessageStateSource};
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::{DomainError, DomainResult};
 use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::path::PathBuf;

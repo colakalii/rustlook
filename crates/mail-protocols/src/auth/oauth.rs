@@ -10,8 +10,8 @@ use oauth2::{
     AuthUrl, AuthorizationCode, ClientId, CsrfToken, PkceCodeChallenge, PkceCodeVerifier, RedirectUrl, RefreshToken,
     RequestTokenError, Scope, StandardErrorResponse, TokenResponse, TokenUrl,
 };
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 

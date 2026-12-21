@@ -5,7 +5,7 @@
 mod common;
 
 use common::Harness;
-use outlook_core::model::{AccountKind, AuthKind, CommandState, FolderRole, Importance, OpKind, TargetKind};
+use rustlook_core::model::{AccountKind, AuthKind, CommandState, FolderRole, Importance, OpKind, TargetKind};
 
 #[tokio::test]
 async fn migrations_create_full_schema() {
@@ -61,10 +61,10 @@ async fn enum_values_match_check_constraints() {
     check(&queue, &TargetKind::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
     check(&queue, &CommandState::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
     let runs = sql_of("import_runs").await;
-    check(&runs, &outlook_core::model::ImportSourceKind::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
-    check(&runs, &outlook_core::model::ImportRunState::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
-    check(&sql_of("import_items").await, &outlook_core::model::ImportItemKind::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
-    check(&sql_of("backup_schedule").await, &outlook_core::model::BackupRunStatus::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
+    check(&runs, &rustlook_core::model::ImportSourceKind::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
+    check(&runs, &rustlook_core::model::ImportRunState::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
+    check(&sql_of("import_items").await, &rustlook_core::model::ImportItemKind::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
+    check(&sql_of("backup_schedule").await, &rustlook_core::model::BackupRunStatus::ALL.iter().map(|v| v.as_str()).collect::<Vec<_>>());
     h.storage.shutdown().await.unwrap();
 }
 
@@ -111,13 +111,13 @@ async fn database_file_is_encrypted_and_needs_the_key() {
     assert!(!all.windows(b"test@example.com".len()).any(|w| w == b"test@example.com"), "meta veri düz metin olmamalı");
 
     // Yanlış anahtar: açılış kripto hatasıyla reddedilir.
-    let wrong = std::sync::Arc::new(outlook_core::ports::StaticKeyProvider::with_database_key(
-        outlook_core::ports::BlobKey::new("test-1", [7; 32], [9; 32]).unwrap(),
+    let wrong = std::sync::Arc::new(rustlook_core::ports::StaticKeyProvider::with_database_key(
+        rustlook_core::ports::BlobKey::new("test-1", [7; 32], [9; 32]).unwrap(),
         [1; 32],
     ));
     let (events, _) = tokio::sync::broadcast::channel(16);
     let result = storage_sync::Storage::open(common::config(&h.dir), h.clock.clone(), wrong, events).await;
-    assert!(matches!(result, Err(outlook_core::DomainError::Crypto(_))), "{:?}", result.err());
+    assert!(matches!(result, Err(rustlook_core::DomainError::Crypto(_))), "{:?}", result.err());
 
     // Doğru anahtarla veri yerinde.
     let h = h.reopen_after_shutdown().await;

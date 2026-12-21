@@ -3,8 +3,8 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
 use super::session::{Pop3Capabilities, Pop3Connect, Pop3Listing, Pop3Session, Retrieved};
-use outlook_core::ports::MailSyncStore;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::MailSyncStore;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex};
 

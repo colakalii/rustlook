@@ -1,7 +1,7 @@
 //! RFC 8252 geri döngü yönlendirmesi: `127.0.0.1` üzerinde rastgele bir portta
 //! tek bir isteği bekler, `code` ve `state` değerlerini alır.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
@@ -9,9 +9,9 @@ use tokio::net::TcpListener;
 const MAX_REQUEST: usize = 16 * 1024;
 const CALLBACK_PATH: &str = "/callback";
 
-const DONE_PAGE: &str = "<!doctype html><meta charset=\"utf-8\"><title>outlookrust</title>\
+const DONE_PAGE: &str = "<!doctype html><meta charset=\"utf-8\"><title>Rustlook</title>\
 <p>Oturum açma tamamlandı. Bu pencereyi kapatabilirsiniz.</p>";
-const FAIL_PAGE: &str = "<!doctype html><meta charset=\"utf-8\"><title>outlookrust</title>\
+const FAIL_PAGE: &str = "<!doctype html><meta charset=\"utf-8\"><title>Rustlook</title>\
 <p>Oturum açma tamamlanamadı. Uygulamaya dönüp yeniden deneyin.</p>";
 
 /// Yönlendirme dinleyicisi.

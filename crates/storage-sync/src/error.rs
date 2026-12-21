@@ -1,6 +1,6 @@
 //! `sqlx` ve G/Ç hatalarının [`DomainError`]'a çevrilmesi.
 
-use outlook_core::DomainError;
+use rustlook_core::DomainError;
 
 /// `sqlx::Error`'u bağlamıyla birlikte domain hatasına çevirir.
 ///

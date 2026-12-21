@@ -2,15 +2,15 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, AddressBookId, CalendarId, ContactId, EventId, NoteId, TaskId, TaskListId};
-use outlook_core::model::{
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, AddressBookId, CalendarId, ContactId, EventId, NoteId, TaskId, TaskListId};
+use rustlook_core::model::{
     AccountKind, AttendeeRole, AttendeeStatus, AuthKind, ContactEmail, ContactRecord, EventAttendee, EventRecord,
     EventStatus, EventVisibility, MyResponse, NewAccount, NewAddressBook, NewCalendar, NewTaskList, NoteFormat,
     NoteRecord, ShowAs, TaskPriority, TaskRecord, TaskStatus,
 };
-use outlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
-use outlook_core::secret::Secret;
+use rustlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
+use rustlook_core::secret::Secret;
 use search_engine::indexer::{Indexer, IndexerConfig};
 use search_engine::{DocKind, IndexKey, ItemSearchRequest, LOCAL_NOTES_ACCOUNT, QueryContext, SearchEngine, SearchEngineConfig};
 use std::sync::Arc;

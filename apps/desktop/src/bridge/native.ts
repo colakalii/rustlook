@@ -140,7 +140,7 @@ export async function installShareUpdate(): Promise<void> {
 
 export async function dataFiles(): Promise<DataFiles> {
   if (__DEMO__) {
-    const root = "C:\\Users\\user\\AppData\\Roaming\\com.outlookrust.desktop";
+    const root = "C:\\Users\\user\\AppData\\Roaming\\com.rustlook.desktop";
     return { root_dir: root, default_root: root, is_default: true, data_dir: `${root}\\data`, database: `${root}\\data\\outlook.sqlite3`, size_bytes: 3_480_000_000, logs_dir: `${root}\\logs`, pst_files: demoPst };
   }
   return invoke<DataFiles>("data_files");

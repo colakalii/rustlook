@@ -2,8 +2,8 @@
 
 use super::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, CategoryId, MessageId};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, CategoryId, MessageId};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::SqliteConnection;
 
 /// Adı verilen kategorileri hesapta bulur, yoksa verilen renkle oluşturur;

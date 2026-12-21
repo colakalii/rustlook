@@ -4,7 +4,7 @@
 //! Kripto sağlayıcısı her zaman aws-lc-rs'dir. Sertifika doğrulamasını kapatan
 //! bir seçenek bilinçli olarak yoktur.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use rustls::RootCertStore;
 use rustls::client::ClientConfig;
 use rustls_pki_types::CertificateDer;

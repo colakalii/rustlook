@@ -11,8 +11,8 @@ use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use bytes::Bytes;
 use futures::{Stream, StreamExt};
-use outlook_core::ports::BoxedAsyncRead;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::BoxedAsyncRead;
+use rustlook_core::{DomainError, DomainResult};
 use tokio::io::{AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 const PREFIX_LIMIT: usize = 1024 * 1024;

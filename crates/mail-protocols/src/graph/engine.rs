@@ -3,9 +3,9 @@
 use super::api::GraphApi;
 use super::sync::GraphSynchronizer;
 use crate::cloud::{DeltaEngine, ItemCommands};
-use outlook_core::DomainResult;
-use outlook_core::model::{FlagChange, SyncFolder};
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::model::{FlagChange, SyncFolder};
+use rustlook_core::ports::BoxedAsyncRead;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 

@@ -6,7 +6,7 @@ use super::session::{ImapCapabilities, ImapConnect, ImapSession};
 use crate::auth::{Credentials, sasl};
 use crate::net::{BoxedIo, Connector, Endpoint, Security};
 use async_imap::imap_proto::{Response, Status};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use zeroize::Zeroizing;
 
 /// XOAUTH2 doğrulayıcısı: ilk sorguya token'ı, hata ayrıntısı içeren ikinci

@@ -3,14 +3,14 @@
 //! Yazmalar her zaman tek yazıcı aktöre (`Storage::writer`) gider; burada
 //! yalnız okuma yapılır.
 
-use outlook_core::ids::{
+use rustlook_core::ids::{
     AccountId, AddressBookId, CalendarId, CategoryId, ContactId, EventId, MessageId, ReminderId, TaskId, TaskListId,
 };
-use outlook_core::model::{
+use rustlook_core::model::{
     AttendeeRole, AttendeeStatus, BlobHash, ContactEmail, ContactPhone, ContactRecord, EventAttendee, EventRecord,
     ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger, ShowAs, TaskRecord,
 };
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::Row;
 use sqlx::sqlite::SqliteRow;
 use std::str::FromStr;

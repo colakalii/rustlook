@@ -4,10 +4,10 @@
 //! iletileri katı çözüyordu; yeni çözücü bu baytları windows-1254 olarak okur.
 
 use mail_protocols::ingest::message::{RemoteMeta, parse_stored};
-use outlook_core::DomainResult;
-use outlook_core::ids::MessageId;
-use outlook_core::model::{BlobRef, MessageFlags};
-use outlook_core::ports::MailSyncStore;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::MessageId;
+use rustlook_core::model::{BlobRef, MessageFlags};
+use rustlook_core::ports::MailSyncStore;
 use parser_engine::ParseLimits;
 use std::sync::Arc;
 use storage_sync::Storage;

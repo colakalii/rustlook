@@ -3,8 +3,8 @@
 //! yeniden başlatılınca kaldığı yerden sürer.
 
 use crate::bridge::contract::UiEvent;
-use outlook_core::ids::AccountId;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::AccountId;
+use rustlook_core::{DomainError, DomainResult};
 use pim_core::migration::pst::{PstImportOptions, PstImportProgress, PstImporter};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

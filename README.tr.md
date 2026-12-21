@@ -6,7 +6,7 @@
 
 <p align="center">
   Rust ile yazılmış, hızlı ve yerel öncelikli masaüstü e-posta ve takvim istemcisi.<br>
-  Alışık olduğunuz Outlook düzeni, postalarınız güvenle kendi diskinizde.
+  Klasik masaüstü düzeni, Outlook PST dosyalarıyla uyumlu, postalarınız güvenle kendi diskinizde.
 </p>
 
 <p align="center">
@@ -19,14 +19,17 @@
 
 ## Neden Rustlook?
 
-Rustlook, sürekli bozulan Outlook PST dosyalarından kurtulmak için doğdu. Her iletiyi, eki ve
-takvim öğesini çökmeye dayanıklı, şifreli bir yerel veritabanında tutar; standart posta
-sunucularıyla (IMAP, POP3, SMTP, Gmail) konuşur ve Outlook kullanıcılarının bildiği şeridi,
-klasör bölmesini ve okuma bölmesini sunar. Çekirdek Rust ile, arayüz [Tauri 2](https://tauri.app)
+Rustlook, sürekli bozulan PST dosyalarından kurtulmak için doğdu. Mevcut Outlook PST
+dosyalarınızı içe aktarır; her iletiyi, eki ve takvim öğesini çökmeye dayanıklı, şifreli bir
+yerel veritabanında tutar; standart posta sunucularıyla (IMAP, POP3, SMTP, Gmail) konuşur ve
+şerit, klasör bölmesi ve okuma bölmesinden oluşan klasik bir masaüstü posta düzeni kullanır. Çekirdek Rust ile, arayüz [Tauri 2](https://tauri.app)
 ve React ile yazıldı; kurulum dosyası yaklaşık 10 MB'tır ve uygulama bir anda açılır.
 
-> Rustlook bağımsız bir açık kaynak projedir. Microsoft ile bir bağı yoktur, Microsoft
-> tarafından desteklenmez. "Outlook" adı yalnızca uyumluluğu ve benzerliği anlatmak için geçer.
+> **Rustlook bağımsız bir açık kaynak projedir; Microsoft Corporation ile bağlantılı değildir,
+> Microsoft tarafından onaylanmaz ya da desteklenmez.** Microsoft, Outlook ve Microsoft 365,
+> Microsoft şirketler grubunun ticari markalarıdır; burada yalnızca dosya ve hizmet uyumluluğunu
+> (ör. PST içe aktarma) anlatmak için geçer. Rustlook bir Outlook kopyası değildir; Microsoft'a
+> ait kod, simge ya da görsel içermez.
 
 ## Özellikler
 
@@ -63,7 +66,7 @@ ve React ile yazıldı; kurulum dosyası yaklaşık 10 MB'tır ve uygulama bir a
 ### Veri güvenliği
 - Tek yazıcı aktörlü SQLite (WAL), çökme kurtarma ve **SQLCipher şifreleme**; ileti gövdeleri
   şifreli, içerik adresli bir blob deposunda durur.
-- Yarıda kalırsa kaldığı yerden süren **Outlook PST içe aktarma** (posta, takvim, kişiler, kişi
+- Yarıda kalırsa kaldığı yerden süren **Outlook PST dosyalarını içe aktarma** (posta, takvim, kişiler, kişi
   grupları, görevler, notlar). Çekirdek mbox/EML dışa aktarımı da yapar.
 - **Şifreli otomatik yedekler** (her gün / 3 günde bir / her hafta), saklanacak yedek sayısıyla.
 - *Dosya → Veri dosyaları*'ndan tüm veri deposunu başka bir diske taşıma; taşıma doğrulanır,
@@ -73,7 +76,7 @@ ve React ile yazıldı; kurulum dosyası yaklaşık 10 MB'tır ve uygulama bir a
 - Güvenlik çekirdeğinde S/MIME ve OpenPGP desteği.
 
 ### Masaüstü
-- Outlook tarzı şerit, klasör bölmesi, okuma bölmesi (sağda / altta / kapalı) ve durum çubuğu.
+- Şerit, klasör bölmesi, okuma bölmesi (sağda / altta / kapalı) ve durum çubuğu.
 - Kapatınca bildirim alanına küçülüp posta almaya devam etme; otomatik Gönder/Al aralığı.
 - HTTPS adresinden ya da yerel ağ klasöründen imzalı güncelleme (minisign imza denetimi).
 - **Dört arayüz dili: Türkçe, İngilizce, Almanca ve İspanyolca.** Kurulumda seçilir,
@@ -136,7 +139,7 @@ apps/desktop/            Tauri 2 kabuğu (Rust) + React/TypeScript arayüz
   src/i18n.ts            arayüz dilleri (Türkçe kaynak metinler → en/de/es tabloları)
   src-tauri/             pencere, bildirim alanı, güncelleme, veri klasörü taşıma, dil, köprü
 crates/
-  outlook-core/          alan tipleri, tip güvenli kimlikler, hatalar, olay veri yolu, portlar
+  rustlook-core/          alan tipleri, tip güvenli kimlikler, hatalar, olay veri yolu, portlar
   mail-protocols/        IMAP, POP3, SMTP, Gmail OAuth, Microsoft Graph, EWS, toplantılar
   parser-engine/         MIME, karakter kümeleri, TNEF, iCalendar/vCard, PST içe aktarma, dışa aktarma
   storage-sync/          SQLite/SQLCipher depolama, şifreli blob deposu, kuyruk, yedekler
@@ -173,6 +176,12 @@ yükleme ekranı, macOS ve Linux paketleri.
 
 Hata kayıtları ve pull request'ler memnuniyetle karşılanır. Pull request açmadan önce
 `cargo test --workspace` ve (`apps/desktop` içinde) `npm run typecheck` çalıştırın.
+
+## Teşekkürler
+
+PST okuma, MIT lisanslı [`outlook-pst`](https://crates.io/crates/outlook-pst) kütüphanesini
+([microsoft/outlook-pst-rs](https://github.com/microsoft/outlook-pst-rs)) kullanır. Diğer tüm
+bağımlılıklar kendi lisanslarıyla `Cargo.lock` ve `apps/desktop/package-lock.json` içinde listelidir.
 
 ## Lisans
 

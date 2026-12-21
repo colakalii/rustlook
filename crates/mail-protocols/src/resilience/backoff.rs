@@ -1,6 +1,6 @@
 //! Üstel geri çekilme (eşit jitter) ve geçici hatalarda yeniden deneme.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::future::Future;
 use std::time::Duration;
 use tokio_util::sync::CancellationToken;

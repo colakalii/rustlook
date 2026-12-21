@@ -6,8 +6,8 @@
 
 use crate::model::{Condition, ConditionField, Direction, MatchMode, Operator, Rule, RuleAction};
 use crate::text::{fold, parse_size};
-use outlook_core::ids::{AccountId, RuleId};
-use outlook_core::model::Importance;
+use rustlook_core::ids::{AccountId, RuleId};
+use rustlook_core::model::Importance;
 use regex::{Regex, RegexBuilder};
 use std::fmt;
 

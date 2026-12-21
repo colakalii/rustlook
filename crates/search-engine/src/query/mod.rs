@@ -37,7 +37,7 @@ pub use ast::{Expr, Fuzzy, TextField, TextValue};
 pub use compile::{CompileOptions, to_tantivy};
 
 use crate::state::StateExpr;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Ayrıştırma bağlamı: göreli tarihler ve yerel gün sınırları için.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

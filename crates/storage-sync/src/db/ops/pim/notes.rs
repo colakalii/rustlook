@@ -3,9 +3,9 @@
 use super::dirty;
 use crate::db::ops::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, NoteId};
-use outlook_core::model::NoteRecord;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, NoteId};
+use rustlook_core::model::NoteRecord;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Not gövdesi üst sınırı (zengin metin; görseller blob olarak tutulmalı).

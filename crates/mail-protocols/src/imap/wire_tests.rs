@@ -9,9 +9,9 @@ use super::session::{IdleOutcome, ImapConnect, QresyncParams, Section, StoreMode
 use crate::auth::Credentials;
 use crate::net::{Endpoint, Security};
 use crate::test_support::connector_with_roots;
-use outlook_core::model::FolderRole;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::FolderRole;
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};

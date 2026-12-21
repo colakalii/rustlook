@@ -2,9 +2,9 @@
 //! gönderim için adreslere açma.
 
 use crate::store::{col, db};
-use outlook_core::ids::{AddressBookId, ContactGroupId, ContactId};
-use outlook_core::model::{ContactGroup, ContactGroupMember};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AddressBookId, ContactGroupId, ContactId};
+use rustlook_core::model::{ContactGroup, ContactGroupMember};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashSet;
 use std::sync::Arc;
 use storage_sync::Storage;

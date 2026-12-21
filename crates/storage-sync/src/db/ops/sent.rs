@@ -9,9 +9,9 @@ use super::queue::insert_command;
 use super::{OpContext, thread};
 use crate::db::codec::get;
 use crate::error::{db_err, json_err};
-use outlook_core::ids::{AccountId, FolderId, MessageId, ThreadId};
-use outlook_core::model::{AppendPayload, NewCommand, OpKind, SendPayload, TargetKind};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, FolderId, MessageId, ThreadId};
+use rustlook_core::model::{AppendPayload, NewCommand, OpKind, SendPayload, TargetKind};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Gönderilen iletiyi yerel Gönderilmiş klasörüne taşır ve gerekiyorsa

@@ -2998,11 +2998,11 @@ dependencies = [
  "governor",
  "http",
  "oauth2",
- "outlook-core",
  "parser-engine",
  "quick-xml 0.42.0",
  "rcgen",
  "reqwest",
+ "rustlook-core",
  "rustls",
  "rustls-native-certs",
  "rustls-pki-types",
@@ -3481,25 +3481,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "outlook-core"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "bytes",
- "chrono",
- "chrono-tz",
- "futures",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
- "zeroize",
-]
-
-[[package]]
 name = "outlook-pst"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3607,10 +3588,10 @@ dependencies = [
  "icalendar",
  "mail-builder",
  "mail-parser",
- "outlook-core",
  "outlook-pst",
  "proptest",
  "rrule",
+ "rustlook-core",
  "thiserror 2.0.21",
  "tokio",
  "tokio-util",
@@ -3830,10 +3811,10 @@ dependencies = [
  "futures",
  "mail-parser",
  "mail-protocols",
- "outlook-core",
  "parser-engine",
  "proptest",
  "rrule",
+ "rustlook-core",
  "serde_json",
  "sha2 0.11.3",
  "sqlx",
@@ -4551,9 +4532,9 @@ name = "rules-engine"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "outlook-core",
  "proptest",
  "regex",
+ "rustlook-core",
  "serde",
  "thiserror 2.0.21",
  "tokio",
@@ -4613,6 +4594,25 @@ dependencies = [
  "libc",
  "linux-raw-sys",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "rustlook-core"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "chrono",
+ "chrono-tz",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "zeroize",
 ]
 
 [[package]]
@@ -4753,9 +4753,9 @@ dependencies = [
  "encoding_rs",
  "futures",
  "hmac 0.13.0",
- "outlook-core",
  "pdf-extract",
  "quick-xml 0.42.0",
+ "rustlook-core",
  "serde_json",
  "sha2 0.11.3",
  "sqlx",
@@ -4852,10 +4852,10 @@ dependencies = [
  "html5ever",
  "keyring-core",
  "mockall",
- "outlook-core",
  "pgp",
  "rand 0.8.8",
  "regex",
+ "rustlook-core",
  "secrecy",
  "spki",
  "thiserror 2.0.21",
@@ -5391,11 +5391,11 @@ dependencies = [
  "hex",
  "hmac 0.13.0",
  "libsqlite3-sys",
- "outlook-core",
  "parser-engine",
  "pin-project-lite",
  "proptest",
  "rules-engine",
+ "rustlook-core",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -6134,10 +6134,10 @@ dependencies = [
  "mail-builder",
  "mail-parser",
  "mail-protocols",
- "outlook-core",
  "parser-engine",
  "pim-core",
  "rules-engine",
+ "rustlook-core",
  "search-engine",
  "security-vault",
  "serde",

@@ -8,10 +8,10 @@
 use super::client::Envelope;
 use super::sender::SmtpTransport;
 use crate::resilience::{Connectivity, ConnectivityMonitor};
-use outlook_core::ids::AccountId;
-use outlook_core::model::{CommandResult, LeasedCommand, OpKind, SendPayload};
-use outlook_core::ports::MailSyncStore;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::{CommandResult, LeasedCommand, OpKind, SendPayload};
+use rustlook_core::ports::MailSyncStore;
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::Notify;

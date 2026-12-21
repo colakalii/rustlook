@@ -3,15 +3,15 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, AddressBookId, CalendarId, FolderId, MessageId, TaskId, TaskListId};
-use outlook_core::model::{
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, AddressBookId, CalendarId, FolderId, MessageId, TaskId, TaskListId};
+use rustlook_core::model::{
     AccountKind, AttendeeStatus, AuthKind, BodyState, EmailAddress, EventStatus, FolderRole, Importance, MessageFlags,
     MyResponse, NewAccount, NewAddressBook, NewAttachment, NewCalendar, NewFolder, NewMessage, NewTaskList,
     ReminderTarget, TaskPriority, TaskRecord, TaskStatus,
 };
-use outlook_core::ports::{BlobKey, Clock, ManualClock, StaticKeyProvider};
-use outlook_core::SystemEvent;
+use rustlook_core::ports::{BlobKey, Clock, ManualClock, StaticKeyProvider};
+use rustlook_core::SystemEvent;
 use pim_core::calendar::{CalendarConfig, CalendarService};
 use pim_core::contacts::ContactService;
 use pim_core::freebusy::{self, FreeBusyProvider, LocalFreeBusy, SlotQuery, WorkingHours};
@@ -94,7 +94,7 @@ async fn env() -> Env {
 }
 
 impl Env {
-    async fn blob(&self, text: &str) -> outlook_core::model::BlobHash {
+    async fn blob(&self, text: &str) -> rustlook_core::model::BlobHash {
         self.storage.store_blob(std::io::Cursor::new(text.as_bytes().to_vec())).await.unwrap().hash
     }
 

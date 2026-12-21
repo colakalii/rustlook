@@ -8,8 +8,8 @@
 use super::client::RawSession;
 use async_imap::imap_proto::rfc4315::UidSetMember;
 use async_imap::imap_proto::{RequestId, Response, ResponseCode, Status};
-use outlook_core::ports::BoxedAsyncRead;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::BoxedAsyncRead;
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 

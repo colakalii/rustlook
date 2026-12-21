@@ -24,7 +24,7 @@ tauri-plugin-dialog = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-single-instance = "2"
 ui-bridge = { path = "../../../crates/ui-bridge" }
-outlook-core = { path = "../../../crates/outlook-core" }
+rustlook-core = { path = "../../../crates/rustlook-core" }
 storage-sync = { path = "../../../crates/storage-sync" }
 search-engine = { path = "../../../crates/search-engine" }
 security-vault = { path = "../../../crates/security-vault" }

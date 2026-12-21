@@ -2,9 +2,9 @@
 
 use crate::db::ops::{Applied, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::ReminderId;
-use outlook_core::model::{ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::ReminderId;
+use rustlook_core::model::{ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Öğe başına en fazla hatırlatıcı.

@@ -19,7 +19,7 @@ use cms::content_info::{CmsVersion, ContentInfo};
 use cms::enveloped_data::{EncryptedContentInfo, EnvelopedData, KeyTransRecipientInfo, RecipientIdentifier, RecipientInfo, RecipientInfos};
 use der::asn1::{Any, OctetString, SetOfVec};
 use der::{Decode, Encode};
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 use spki::AlgorithmIdentifierOwned;
 use zeroize::Zeroizing;
 

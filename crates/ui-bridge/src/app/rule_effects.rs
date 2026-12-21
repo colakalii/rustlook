@@ -10,10 +10,10 @@
 use super::compose::{self, Sender};
 use super::outbox::{Outbox, Outgoing};
 use mail_protocols::ingest::{RemoteMeta, ingest_full};
-use outlook_core::ids::{FolderId, MessageId, RuleId};
-use outlook_core::model::{AccountKind, AppendPayload, MessageFlags, NewCommand, OpKind, TargetKind};
-use outlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{FolderId, MessageId, RuleId};
+use rustlook_core::model::{AccountKind, AppendPayload, MessageFlags, NewCommand, OpKind, TargetKind};
+use rustlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::ParseLimits;
 use rules_engine::{ActionPlan, RuleAction};
 use std::sync::Arc;
@@ -140,7 +140,7 @@ impl RuleEffects {
         Ok((Sender { name: account.display_name, address: account.email_address }, account.kind))
     }
 
-    fn raw_blob(envelope: &MessageEnvelope) -> DomainResult<outlook_core::model::BlobHash> {
+    fn raw_blob(envelope: &MessageEnvelope) -> DomainResult<rustlook_core::model::BlobHash> {
         envelope.raw_blob.ok_or_else(|| DomainError::Validation("iletinin gövdesi henüz indirilmedi".into()))
     }
 

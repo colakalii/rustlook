@@ -6,7 +6,7 @@ use super::policy::{
 use super::css::sanitize_stylesheet;
 use super::tracking::{is_tracker_url, prescan};
 use ammonia::{Builder, UrlRelative};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;

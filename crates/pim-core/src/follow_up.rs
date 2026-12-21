@@ -9,10 +9,10 @@
 use crate::reminders;
 use crate::store::{self, col, db};
 use crate::tasks::TaskService;
-use outlook_core::ids::{MessageId, ReminderId, TaskId, TaskListId};
-use outlook_core::model::{NewTaskList, ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger, TaskStatus};
-use outlook_core::ports::Clock;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{MessageId, ReminderId, TaskId, TaskListId};
+use rustlook_core::model::{NewTaskList, ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger, TaskStatus};
+use rustlook_core::ports::Clock;
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::Arc;
 use storage_sync::Storage;
 

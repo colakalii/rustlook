@@ -4,13 +4,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
 use mail_protocols::availability::{AttendeeAvailability, AvailabilityService, AvailabilityWindow, BusyStatus};
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, CalendarId, FolderId, MessageId, RuleId};
-use outlook_core::model::{
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, CalendarId, FolderId, MessageId, RuleId};
+use rustlook_core::model::{
     AccountKind, AuthKind, EmailAddress, FolderRole, MessageFlags, NewAccount, NewCalendar, NewFolder, OpKind, SendPayload, ShowAs,
 };
-use outlook_core::ports::{BlobKey, ManualClock, MailSyncStore, StaticKeyProvider};
-use outlook_core::{DomainResult, SystemEvent};
+use rustlook_core::ports::{BlobKey, ManualClock, MailSyncStore, StaticKeyProvider};
+use rustlook_core::{DomainResult, SystemEvent};
 use pim_core::calendar::{CalendarConfig, CalendarService};
 use pim_core::ical::{self, ParseOptions};
 use pim_core::itip::{ItipAction, ItipService, Response};

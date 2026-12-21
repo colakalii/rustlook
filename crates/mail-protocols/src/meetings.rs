@@ -11,7 +11,7 @@
 #![allow(clippy::indexing_slicing)]
 
 use chrono::{SecondsFormat, TimeZone, Utc};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 

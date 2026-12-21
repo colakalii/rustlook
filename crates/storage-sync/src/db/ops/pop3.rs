@@ -6,9 +6,9 @@
 
 use super::{Applied, OpContext, WriteOutcome, mail};
 use crate::error::{db_err, json_err};
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::NewMessage;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::NewMessage;
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::SqliteConnection;
 
 /// RFC 1939: UIDL 1-70 karakter, yazdırılabilir ASCII (0x21-0x7E).

@@ -111,7 +111,7 @@ fn errors_are_validation_messages() {
             continue;
         }
         match parse_query(bad, &CTX) {
-            Err(outlook_core::DomainError::Validation(msg)) => assert!(!msg.is_empty()),
+            Err(rustlook_core::DomainError::Validation(msg)) => assert!(!msg.is_empty()),
             other => panic!("{bad}: {other:?}"),
         }
     }

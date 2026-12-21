@@ -6,7 +6,7 @@
 use super::client::EwsClient;
 use super::soap::{Element, escape};
 use crate::availability::{AttendeeAvailability, AvailabilityService, AvailabilityWindow, BusyStatus, format_utc, parse_utc};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Exchange'in tek istekte kabul ettiği en fazla posta kutusu.
 pub const MAILBOXES_PER_REQUEST: usize = 100;

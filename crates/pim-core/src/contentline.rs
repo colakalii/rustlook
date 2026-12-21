@@ -5,7 +5,7 @@
 //! vCard 2.1 dosyalarındaki `QUOTED-PRINTABLE` yumuşak satır sonları da burada
 //! birleştirilir. Girdi boyutu ve satır sayısı sınırlıdır.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Ayrıştırma sınırları.
 #[derive(Debug, Clone, Copy)]

@@ -16,9 +16,9 @@ use crate::engine::SearchEngine;
 use crate::html_text::html_to_text;
 use crate::index::IndexOp;
 use crate::ports::{BodySource, DocRef, IndexMark, LoadedMessage, SearchSource};
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, MessageId};
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, MessageId};
+use rustlook_core::ports::BoxedAsyncRead;
 use std::collections::HashSet;
 use std::sync::Arc;
 use std::time::Duration;
@@ -285,7 +285,7 @@ async fn read_text(reader: BoxedAsyncRead, max: usize) -> DomainResult<String> {
         .take(limit)
         .read_to_end(&mut buf)
         .await
-        .map_err(|e| outlook_core::DomainError::Io { context: "arama metni okuma", kind: e.kind(), message: e.to_string() })?;
+        .map_err(|e| rustlook_core::DomainError::Io { context: "arama metni okuma", kind: e.kind(), message: e.to_string() })?;
     Ok(bounded_text(&buf, max))
 }
 

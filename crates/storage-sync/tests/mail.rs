@@ -5,7 +5,7 @@
 mod common;
 
 use common::{Harness, T0, message};
-use outlook_core::model::{FlagChange, FolderRole};
+use rustlook_core::model::{FlagChange, FolderRole};
 
 #[tokio::test]
 async fn ingest_is_idempotent_and_updates_in_place() {
@@ -147,9 +147,9 @@ async fn folder_cycles_are_rejected() {
     let h = Harness::new().await;
     let account = h.account().await;
     let a = h.folder(account, "A", FolderRole::Custom).await;
-    let b = outlook_core::ids::FolderId::new();
+    let b = rustlook_core::ids::FolderId::new();
     let w = h.storage.writer();
-    w.upsert_folder(outlook_core::model::NewFolder {
+    w.upsert_folder(rustlook_core::model::NewFolder {
         id: b,
         account_id: account,
         parent_id: Some(a),
@@ -160,7 +160,7 @@ async fn folder_cycles_are_rejected() {
     .await
     .unwrap();
     let cycle = w
-        .upsert_folder(outlook_core::model::NewFolder {
+        .upsert_folder(rustlook_core::model::NewFolder {
             id: a,
             account_id: account,
             parent_id: Some(b),

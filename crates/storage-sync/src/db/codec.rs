@@ -1,8 +1,8 @@
 //! Satır ↔ domain tipi dönüşüm yardımcıları.
 
 use crate::error::db_err;
-use outlook_core::model::{EmailAddress, MessageFlags};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{EmailAddress, MessageFlags};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::Row;
 use sqlx::sqlite::SqliteRow;
 use std::str::FromStr;

@@ -7,9 +7,9 @@ use super::oauth::{OAuthFlow, OAuthProvider, TokenSet};
 use super::token::{AccessTokenSource, OAuthTokenManager};
 use crate::net::http_client;
 use crate::test_support::{T0, connector_with_roots};
-use outlook_core::ports::ManualClock;
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::ManualClock;
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use wiremock::matchers::{body_string_contains, method, path};
@@ -146,7 +146,7 @@ async fn manager_refreshes_once_for_concurrent_callers_and_rotates() -> DomainRe
         .mount(&server)
         .await;
     let store = Arc::new(MemoryStore::default());
-    let key = SecretKey::new("outlookrust", "oauth/test")?;
+    let key = SecretKey::new("rustlook", "oauth/test")?;
     let clock = Arc::new(ManualClock::new(T0));
     let manager = Arc::new(OAuthTokenManager::new(flow(&server), store.clone(), key.clone(), clock.clone()));
     // Süresi 1 dakika içinde dolacak token: önceden yenilenmeli.
@@ -180,7 +180,7 @@ async fn manager_uses_cached_token_until_invalidated() -> DomainResult<()> {
         .mount(&server)
         .await;
     let store = Arc::new(MemoryStore::default());
-    let key = SecretKey::new("outlookrust", "oauth/test2")?;
+    let key = SecretKey::new("rustlook", "oauth/test2")?;
     let manager = OAuthTokenManager::new(flow(&server), store.clone(), key, Arc::new(ManualClock::new(T0)));
 
     assert!(matches!(manager.access_token().await, Err(DomainError::AuthRequired(_))), "oturum yok");

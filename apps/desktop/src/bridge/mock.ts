@@ -527,7 +527,7 @@ function dispatch(command: Command): unknown {
       return { kind: "done" };
     case "run_backup_now": {
       if (!backup) fail("invalid", "önce yedek ayarını kaydedin");
-      const file = `${backup.target_dir}\\outlookrust-auto-20261215-101500.olrbak`;
+      const file = `${backup.target_dir}\\rustlook-auto-20261215-101500.olrbak`;
       backup = { ...backup, last_run_at: Date.now(), last_status: "ok", last_file: file };
       return { kind: "backup_created", data: { path: file } };
     }

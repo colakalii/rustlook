@@ -75,8 +75,11 @@ Without them, users enter their own client in *File → Accounts*.
 
 ## Notes
 
-- The product name is `Rustlook`; the bundle identifier stays `com.outlookrust.desktop` so data
-  and stored credentials of existing installs keep working.
+- The bundle identifier is `com.rustlook.desktop`. Versions up to 0.4.x used
+  `com.outlookrust.desktop`; on first start `src-tauri/src/legacy_dirs.rs` moves those folders
+  (data, settings, WebView data) to the new name. A few internal storage constants keep the old
+  working name on purpose (keyring service `outlookrust`, blob-key salt) because changing them
+  would make existing data unreadable.
 - Installer languages are English, Turkish, German and Spanish. The chosen language is written to
   `HKCU\Software\Rustlook\InstallerLanguage` by `src-tauri/windows/hooks.nsh` and adopted by the
   app on its next start.

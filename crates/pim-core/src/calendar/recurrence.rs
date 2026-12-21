@@ -7,8 +7,8 @@
 //! yakalanır (seri açılamaz, uygulama düşmez).
 
 use chrono::{DateTime, Utc};
-use outlook_core::model::{EventInstance, EventRecord, EventStatus};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{EventInstance, EventRecord, EventStatus};
+use rustlook_core::{DomainError, DomainResult};
 use rrule::{RRule, RRuleSet, Unvalidated};
 use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};

@@ -4,7 +4,7 @@ use crate::contentline::{ContentLine, LineWriter};
 use crate::timezone::{local_to_utc, resolve_tzid, utc_ms_to_local};
 use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime, Offset, TimeZone, Utc};
 use chrono_tz::Tz;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 
 /// iCalendar zaman değeri (RFC 5545 §3.3.4–3.3.5).

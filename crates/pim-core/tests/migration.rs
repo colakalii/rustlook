@@ -3,11 +3,11 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, FolderId, ImportRunId};
-use outlook_core::model::{AccountKind, AuthKind, ImportRunState, NewAccount};
-use outlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, FolderId, ImportRunId};
+use rustlook_core::model::{AccountKind, AuthKind, ImportRunState, NewAccount};
+use rustlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use parser_engine::pst::props::{PSETID_ADDRESS, PSETID_NOTE, PS_PUBLIC_STRINGS, NamedId, PropBag, PropValue};
 use parser_engine::pst::{PstAttachment, PstAttachmentData, PstEvent, PstFolderInfo, PstItem, PstStoreInfo, PstSummary};
 use pim_core::calendar::{CalendarConfig, CalendarService};
@@ -100,7 +100,7 @@ async fn real_pst_imports_recurring_meeting_and_contact_then_resumes() {
         .unwrap();
     let occurrences = store::occurrences(
         &env.storage,
-        &[outlook_core::ids::CalendarId::from_uuid(calendar)],
+        &[rustlook_core::ids::CalendarId::from_uuid(calendar)],
         AUG_2016,
         AUG_2016 + 61 * 86_400_000,
     )
@@ -233,7 +233,7 @@ async fn mail_import_builds_local_tree_resumes_and_exports() {
     assert!(mbox.contains("bütçe.csv") || mbox.contains("=?utf-8?"), "ek adı mbox'ta olmalı");
     let id: uuid::Uuid = sqlx::query_scalar("SELECT id FROM messages WHERE folder_id = ?").bind(inbox.as_uuid()).fetch_one(env.storage.read().pool()).await.unwrap();
     let mut eml = Vec::new();
-    export_message_eml(&env.storage, outlook_core::ids::MessageId::from_uuid(id), &mut eml).await.unwrap();
+    export_message_eml(&env.storage, rustlook_core::ids::MessageId::from_uuid(id), &mut eml).await.unwrap();
     let parsed = mail_parser::MessageParser::default().parse(&eml).unwrap();
     assert_eq!(parsed.subject(), Some("Merhaba"));
 }
@@ -313,7 +313,7 @@ async fn distribution_lists_and_categories_are_imported() {
     assert_eq!((report.groups, report.contacts, report.messages, report.tasks), (1, 1, 1, 1), "{report:#?}");
 
     let book: uuid::Uuid = sqlx::query_scalar("SELECT id FROM address_books WHERE name = 'PST: Arşiv'").fetch_one(env.storage.read().pool()).await.unwrap();
-    let groups = pim_core::groups::groups_in_book(&env.storage, outlook_core::ids::AddressBookId::from_uuid(book)).await.unwrap();
+    let groups = pim_core::groups::groups_in_book(&env.storage, rustlook_core::ids::AddressBookId::from_uuid(book)).await.unwrap();
     assert_eq!(groups.len(), 1);
     assert_eq!((groups[0].name.as_str(), groups[0].member_count), ("Proje Ekibi", 2));
     let group = pim_core::groups::load_group(&env.storage, groups[0].id).await.unwrap().unwrap();

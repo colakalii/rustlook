@@ -9,9 +9,9 @@ use super::dot::write_data;
 use super::reply::{Reply, read_reply};
 use crate::auth::{Credentials, sasl};
 use crate::net::{BoxedIo, Connector, Endpoint, Security};
-use outlook_core::model::DsnRequest;
-use outlook_core::ports::BoxedAsyncRead;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::DsnRequest;
+use rustlook_core::ports::BoxedAsyncRead;
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::io::{AsyncWriteExt, BufReader};
 

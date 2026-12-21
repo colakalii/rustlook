@@ -3,12 +3,12 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{AccountKind, AuthKind, FolderRole, MessageFlags, NewAccount, NewFolder};
-use outlook_core::ports::{BlobKey, MailSyncStore, ManualClock, StaticKeyProvider};
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainResult, SystemEvent};
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{AccountKind, AuthKind, FolderRole, MessageFlags, NewAccount, NewFolder};
+use rustlook_core::ports::{BlobKey, MailSyncStore, ManualClock, StaticKeyProvider};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainResult, SystemEvent};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};

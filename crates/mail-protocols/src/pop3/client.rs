@@ -11,8 +11,8 @@ use super::wire::{self, Status};
 use crate::auth::{Credentials, sasl};
 use crate::ingest::blob_sink::{finish_blob_writer, spawn_blob_writer};
 use crate::net::{BoxedIo, Connector, Endpoint, Security};
-use outlook_core::ports::MailSyncStore;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::MailSyncStore;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
@@ -224,7 +224,7 @@ impl Pop3Connection {
         }
     }
 
-    async fn retrieve_one(&mut self, msgno: u32, store: &Arc<dyn MailSyncStore>) -> DomainResult<DomainResult<outlook_core::model::BlobRef>> {
+    async fn retrieve_one(&mut self, msgno: u32, store: &Arc<dyn MailSyncStore>) -> DomainResult<DomainResult<rustlook_core::model::BlobRef>> {
         if !self.caps.pipelining {
             self.write_line(&format!("RETR {msgno}")).await?;
         }

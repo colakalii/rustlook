@@ -7,9 +7,9 @@
 use super::super::codec::to_i64;
 use super::{Applied, OpContext, WriteOutcome, mail};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, FolderId, ImportRunId};
-use outlook_core::model::{ImportItemKind, ImportRun, ImportedItem, NewMessage};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId, ImportRunId};
+use rustlook_core::model::{ImportItemKind, ImportRun, ImportedItem, NewMessage};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::SqliteConnection;
 
 fn validate_key(key: &str) -> DomainResult<()> {
@@ -125,12 +125,12 @@ pub(super) async fn ingest(
 pub(super) async fn finish_run(
     conn: &mut SqliteConnection,
     run_id: ImportRunId,
-    state: outlook_core::model::ImportRunState,
+    state: rustlook_core::model::ImportRunState,
     warnings: u64,
     error: Option<&str>,
     ctx: &OpContext,
 ) -> DomainResult<Applied> {
-    let finished = (state != outlook_core::model::ImportRunState::Running).then_some(ctx.now);
+    let finished = (state != rustlook_core::model::ImportRunState::Running).then_some(ctx.now);
     let result = sqlx::query(
         "UPDATE import_runs SET state = ?2, warnings = warnings + ?3, last_error = ?4, finished_at = ?5, updated_at = ?6 \
          WHERE id = ?1",

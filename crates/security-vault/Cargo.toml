@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-outlook-core.workspace = true
+rustlook-core.workspace = true
 keyring-core.workspace = true
 ammonia.workspace = true
 html5ever.workspace = true

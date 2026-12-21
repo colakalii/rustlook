@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-outlook-core.workspace = true
+rustlook-core.workspace = true
 parser-engine.workspace = true
 rules-engine.workspace = true
 sqlx.workspace = true

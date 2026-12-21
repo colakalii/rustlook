@@ -3,9 +3,9 @@
 use super::codec::{get, get_enum};
 use super::read_pool::ReadPool;
 use crate::error::db_err;
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::model::{AccountKind, AuthKind, BlobHash, FolderRole};
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::model::{AccountKind, AuthKind, BlobHash, FolderRole};
 use serde::{Deserialize, Serialize};
 
 /// Klasör kaydı (komutlar için).
@@ -165,7 +165,7 @@ impl ReadPool {
             auth_kind: get_enum(&row, "auth_kind")?,
             credential_ref: get(&row, "credential_ref")?,
             config: serde_json::from_str(&config)
-                .map_err(|e| outlook_core::DomainError::Integrity(format!("hesap ayarı bozuk: {e}")))?,
+                .map_err(|e| rustlook_core::DomainError::Integrity(format!("hesap ayarı bozuk: {e}")))?,
             enabled: enabled != 0,
         }))
     }
@@ -240,7 +240,7 @@ impl ReadPool {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AttachmentInfo {
     /// Kimlik.
-    pub id: outlook_core::ids::AttachmentId,
+    pub id: rustlook_core::ids::AttachmentId,
     /// Dosya adı.
     pub filename: Option<String>,
     /// İçerik türü.
@@ -336,7 +336,7 @@ impl ReadPool {
         &self,
         after: Option<MessageId>,
         limit: u32,
-    ) -> DomainResult<Vec<(MessageId, outlook_core::model::BlobHash)>> {
+    ) -> DomainResult<Vec<(MessageId, rustlook_core::model::BlobHash)>> {
         let rows: Vec<(uuid::Uuid, Vec<u8>)> = sqlx::query_as(
             "SELECT id, raw_blob_hash FROM messages WHERE raw_blob_hash IS NOT NULL \
              AND instr(snippet, char(65533)) > 0 AND id > ? ORDER BY id LIMIT ?",
@@ -347,7 +347,7 @@ impl ReadPool {
         .await
         .map_err(db_err("bozuk önizlemeli iletiler"))?;
         rows.into_iter()
-            .map(|(id, hash)| Ok((MessageId::from_uuid(id), outlook_core::model::BlobHash::from_slice(&hash)?)))
+            .map(|(id, hash)| Ok((MessageId::from_uuid(id), rustlook_core::model::BlobHash::from_slice(&hash)?)))
             .collect()
     }
 
@@ -368,7 +368,7 @@ impl ReadPool {
             .map(|row| {
                 let disposition: String = get(row, "disposition")?;
                 Ok(AttachmentInfo {
-                    id: outlook_core::ids::AttachmentId::from_uuid(get(row, "id")?),
+                    id: rustlook_core::ids::AttachmentId::from_uuid(get(row, "id")?),
                     filename: get(row, "filename")?,
                     content_type: get(row, "content_type")?,
                     content_id: get(row, "content_id")?,
@@ -385,13 +385,13 @@ impl ReadPool {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MessageRecipients {
     /// Gönderen.
-    pub from: Vec<outlook_core::model::EmailAddress>,
+    pub from: Vec<rustlook_core::model::EmailAddress>,
     /// Yanıt adresi.
-    pub reply_to: Vec<outlook_core::model::EmailAddress>,
+    pub reply_to: Vec<rustlook_core::model::EmailAddress>,
     /// Kime.
-    pub to: Vec<outlook_core::model::EmailAddress>,
+    pub to: Vec<rustlook_core::model::EmailAddress>,
     /// Bilgi.
-    pub cc: Vec<outlook_core::model::EmailAddress>,
+    pub cc: Vec<rustlook_core::model::EmailAddress>,
 }
 
 impl ReadPool {
@@ -411,7 +411,7 @@ impl ReadPool {
         let mut out = MessageRecipients::default();
         for row in &rows {
             let kind: String = get(row, "kind")?;
-            let address = outlook_core::model::EmailAddress { name: get(row, "display_name")?, address: get(row, "address")? };
+            let address = rustlook_core::model::EmailAddress { name: get(row, "display_name")?, address: get(row, "address")? };
             match kind.as_str() {
                 "from" => out.from.push(address),
                 "reply_to" => out.reply_to.push(address),

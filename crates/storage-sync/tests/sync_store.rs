@@ -6,8 +6,8 @@
 mod common;
 
 use common::{Harness, T0, message};
-use outlook_core::model::{FlagChange, FolderRole, FolderSyncState, MessageFlags, RemoteFlagUpdate};
-use outlook_core::ports::MailSyncStore;
+use rustlook_core::model::{FlagChange, FolderRole, FolderSyncState, MessageFlags, RemoteFlagUpdate};
+use rustlook_core::ports::MailSyncStore;
 use tokio::io::AsyncReadExt;
 
 #[tokio::test]
@@ -145,7 +145,7 @@ async fn blobs_roundtrip_through_the_port() {
 
 #[tokio::test]
 async fn lease_can_be_filtered_by_operation() {
-    use outlook_core::model::{NewCommand, OpKind, TargetKind};
+    use rustlook_core::model::{NewCommand, OpKind, TargetKind};
     let h = Harness::new().await;
     let account = h.account().await;
     let inbox = h.folder(account, "INBOX", FolderRole::Inbox).await;
@@ -162,7 +162,7 @@ async fn lease_can_be_filtered_by_operation() {
             account_id: account,
             op_kind: OpKind::Send,
             target_kind: TargetKind::Message,
-            target_id: outlook_core::ids::MessageId::new().as_uuid(),
+            target_id: rustlook_core::ids::MessageId::new().as_uuid(),
             payload: serde_json::json!({}),
             rollback: None,
             idempotency_key: None,

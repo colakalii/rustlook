@@ -1,5 +1,5 @@
 [package]
-name = "outlook-core"
+name = "rustlook-core"
 description = "Paylaşılan domain tipleri, tip-güvenli kimlikler, DomainError, SystemEvent olay veri yolu, port trait'leri, i18n anahtarları ve yapılandırma modelleri."
 version.workspace = true
 edition.workspace = true

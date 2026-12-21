@@ -9,10 +9,10 @@
 //! oluşturulur.
 
 use mail_protocols::ingest::{RemoteMeta, parse_stored};
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::model::{AccountKind, FolderRole, MessageFlags, NewCommand, NewFolder, OpKind, SendPayload, TargetKind};
-use outlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::model::{AccountKind, FolderRole, MessageFlags, NewCommand, NewFolder, OpKind, SendPayload, TargetKind};
+use rustlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::ParseLimits;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};

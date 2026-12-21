@@ -2,9 +2,9 @@
 //! yeniler ve dönen (döndürülmüş) yenileme token'ını kasaya geri yazar.
 
 use super::oauth::{OAuthFlow, TokenSet};
-use outlook_core::ports::Clock;
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::Clock;
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::Arc;
 use tokio::sync::Mutex;
 

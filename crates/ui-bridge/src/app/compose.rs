@@ -14,8 +14,8 @@ use mail_builder::headers::address::Address;
 use mail_builder::headers::content_type::ContentType;
 use mail_builder::headers::raw::Raw;
 use mail_builder::mime::MimePart;
-use outlook_core::ids::RuleId;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::RuleId;
+use rustlook_core::{DomainError, DomainResult};
 use pim_core::itip::ItipResponse;
 use rules_engine::planner::RULE_MARKER_HEADER;
 use storage_sync::db::account_reads::MessageEnvelope;
@@ -141,7 +141,7 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::indexing_slicing)]
 
     use super::*;
-    use outlook_core::ids::{AccountId, FolderId, MessageId};
+    use rustlook_core::ids::{AccountId, FolderId, MessageId};
 
     fn sender() -> Sender {
         Sender { name: "Deniz Kaya".into(), address: "deniz@ornek.com".into() }

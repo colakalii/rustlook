@@ -11,9 +11,9 @@
 
 use super::{Applied, OpContext, WriteOutcome, mail};
 use crate::error::db_err;
-use outlook_core::ids::FolderId;
-use outlook_core::model::FlagChange;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::FolderId;
+use rustlook_core::model::FlagChange;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use rules_engine::{ActionPlan, RuleAction};
 use sqlx::SqliteConnection;
 
@@ -203,7 +203,7 @@ pub(super) async fn save_rule(conn: &mut SqliteConnection, rule: &rules_engine::
 }
 
 /// Kuralı siler (koşullar, eylemler ve geçmiş CASCADE ile gider).
-pub(super) async fn delete_rule(conn: &mut SqliteConnection, id: outlook_core::ids::RuleId) -> DomainResult<Applied> {
+pub(super) async fn delete_rule(conn: &mut SqliteConnection, id: rustlook_core::ids::RuleId) -> DomainResult<Applied> {
     let result = sqlx::query("DELETE FROM rules WHERE id = ?")
         .bind(id.as_uuid())
         .execute(&mut *conn)

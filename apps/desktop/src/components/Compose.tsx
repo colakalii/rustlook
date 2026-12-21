@@ -50,7 +50,7 @@ function initial(req: ComposeRequest, accounts: AccountSummary[]) {
 export function Compose({ request, accounts, onClose, onSent }: {
   request: ComposeRequest; accounts: AccountSummary[]; onClose: () => void; onSent: (text: string) => void;
 }) {
-  const sendable = accounts.filter((a) => !a.email_address.endsWith("@outlookrust.local"));
+  const sendable = accounts.filter((a) => !/@(outlookrust|rustlook)\.local$/.test(a.email_address));
   const start = useMemo(() => initial(request, sendable), [request]); // eslint-disable-line react-hooks/exhaustive-deps
   const [accountId, setAccountId] = useState(start.accountId);
   const [to, setTo] = useState(start.to);

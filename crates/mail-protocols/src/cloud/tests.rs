@@ -5,17 +5,17 @@
 use super::{CloudWorker, CloudWorkerSettings, DeltaEngine, ItemCommands};
 use crate::imap::WorkerStatus;
 use crate::test_support::{Harness, sample_message};
-use outlook_core::ids::FolderId;
-use outlook_core::model::{FlagChange, FolderRole, MessageFlags, NewFolder, SyncFolder};
-use outlook_core::ports::{BoxedAsyncRead, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::FolderId;
+use rustlook_core::model::{FlagChange, FolderRole, MessageFlags, NewFolder, SyncFolder};
+use rustlook_core::ports::{BoxedAsyncRead, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 struct FakeEngine {
     store: Arc<dyn MailSyncStore>,
-    account: outlook_core::ids::AccountId,
+    account: rustlook_core::ids::AccountId,
     synced: Mutex<Vec<String>>,
 }
 

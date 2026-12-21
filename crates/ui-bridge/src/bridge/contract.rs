@@ -12,9 +12,9 @@
 
 use super::pagination::CursorPage;
 use super::shortcuts::{ShortcutAction, ShortcutContext};
-use outlook_core::ids::{AccountId, AddressBookId, CalendarId, ContactGroupId, EventId, FolderId, MessageId};
-use outlook_core::model::{BackupRunStatus, FlagChange, MessageSummary, ShowAs};
-use outlook_core::{DomainError, SystemEvent};
+use rustlook_core::ids::{AccountId, AddressBookId, CalendarId, ContactGroupId, EventId, FolderId, MessageId};
+use rustlook_core::model::{BackupRunStatus, FlagChange, MessageSummary, ShowAs};
+use rustlook_core::{DomainError, SystemEvent};
 use serde::{Deserialize, Serialize};
 use storage_sync::db::account_reads::{AccountSummary, FolderView};
 
@@ -23,7 +23,7 @@ use crate::app::accounts::{AccountDraft, AccountStatus, GoogleClient, MailServer
 use crate::app::pst_jobs::ImportProgressView;
 use crate::app::rules_admin::RuleDto;
 use crate::app::send::ComposeDraft;
-use outlook_core::ids::{ReminderId, RuleId};
+use rustlook_core::ids::{ReminderId, RuleId};
 
 /// Varsayılan liste sayfası.
 pub const DEFAULT_PAGE: u32 = 100;
@@ -293,7 +293,7 @@ pub enum Command {
         /// İleti.
         message_id: MessageId,
         /// Ek.
-        attachment_id: outlook_core::ids::AttachmentId,
+        attachment_id: rustlook_core::ids::AttachmentId,
         /// Hedef dosya.
         path: String,
     },
@@ -575,7 +575,7 @@ pub enum Reply {
         /// Takvimdeki web adresi.
         web_link: Option<String>,
         /// Yerel takvimdeki kayıt (takvim yoksa yok).
-        event_id: Option<outlook_core::ids::EventId>,
+        event_id: Option<rustlook_core::ids::EventId>,
     },
     /// Google OAuth istemcisi (sır gösterilmez).
     GoogleClient {

@@ -3,9 +3,9 @@
 use super::{dirty, link_categories, required};
 use crate::db::ops::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, TaskId, TaskListId};
-use outlook_core::model::{NewTaskList, TaskRecord, TaskStatus};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, TaskId, TaskListId};
+use rustlook_core::model::{NewTaskList, TaskRecord, TaskStatus};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 async fn list_account(conn: &mut SqliteConnection, id: TaskListId) -> DomainResult<AccountId> {

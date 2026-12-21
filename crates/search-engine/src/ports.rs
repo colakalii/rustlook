@@ -4,9 +4,9 @@
 //! `search_documents` tablosunu kullanır; testlerde bellek içi sahte uygulama vardır.
 
 use crate::document::{DocKind, ItemDocument, MessageDocument};
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, MessageId};
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, MessageId};
+use rustlook_core::ports::BoxedAsyncRead;
 use uuid::Uuid;
 
 /// `search_documents` satırının anahtarı.

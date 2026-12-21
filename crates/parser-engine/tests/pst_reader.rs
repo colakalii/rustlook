@@ -3,7 +3,7 @@
 //! - `Empty.pst`: `outlook-pst` örneği (Unicode, boş).
 //! - `dist-list.pst`: java-libpst test verisi (kişi ve dağıtım listesi).
 
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 use parser_engine::pst::convert::{self, PstKind};
 use parser_engine::pst::{PstEvent, PstReadOptions, read_pst};
 use std::path::PathBuf;
@@ -20,8 +20,8 @@ async fn collect(name: &str) -> DomainResult<(Vec<PstEvent>, parser_engine::pst:
     }
     let summary = tokio::task::spawn_blocking(move || handle.join())
         .await
-        .map_err(|e| outlook_core::DomainError::Validation(e.to_string()))?
-        .map_err(|_| outlook_core::DomainError::Validation("okuyucu çöktü".into()))??;
+        .map_err(|e| rustlook_core::DomainError::Validation(e.to_string()))?
+        .map_err(|_| rustlook_core::DomainError::Validation("okuyucu çöktü".into()))??;
     Ok((events, summary))
 }
 

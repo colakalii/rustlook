@@ -142,13 +142,13 @@ impl ConnectivityMonitor {
     /// Çevrimiçi olana kadar bekler.
     ///
     /// # Errors
-    /// İzleme görevi bittiyse [`outlook_core::DomainError::Shutdown`].
-    pub async fn wait_online(&self) -> outlook_core::DomainResult<()> {
+    /// İzleme görevi bittiyse [`rustlook_core::DomainError::Shutdown`].
+    pub async fn wait_online(&self) -> rustlook_core::DomainResult<()> {
         let mut rx = self.state.clone();
         rx.wait_for(|state| *state == Connectivity::Online)
             .await
             .map(|_| ())
-            .map_err(|_| outlook_core::DomainError::Shutdown("connectivity-monitor"))
+            .map_err(|_| rustlook_core::DomainError::Shutdown("connectivity-monitor"))
     }
 }
 

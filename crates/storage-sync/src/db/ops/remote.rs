@@ -5,9 +5,9 @@ use super::account::folder_account;
 use super::{Applied, OpContext, WriteOutcome, thread};
 use crate::db::codec::{get, to_i64};
 use crate::error::db_err;
-use outlook_core::ids::{FolderId, MessageId, ThreadId};
-use outlook_core::model::{FolderSyncState, RemoteFlagUpdate};
-use outlook_core::{DomainResult, SystemEvent};
+use rustlook_core::ids::{FolderId, MessageId, ThreadId};
+use rustlook_core::model::{FolderSyncState, RemoteFlagUpdate};
+use rustlook_core::{DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 use std::collections::BTreeSet;
 

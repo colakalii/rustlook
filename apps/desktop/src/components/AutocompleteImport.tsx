@@ -36,7 +36,7 @@ export function AutocompleteImport({ accounts, toast }: { accounts: AccountSumma
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
-  const usable = accounts.filter((a) => !a.email_address.endsWith("@outlookrust.local"));
+  const usable = accounts.filter((a) => !/@(outlookrust|rustlook)\.local$/.test(a.email_address));
 
   const scan = useCallback(async (force: boolean) => {
     try {

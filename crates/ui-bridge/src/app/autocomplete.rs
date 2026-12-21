@@ -10,9 +10,9 @@
 //! İçe aktarılan adresler hesabın "Önerilen Kişiler (Outlook)" adres defterine
 //! kişi olarak yazılır; zaten bir kişide bulunan adresler atlanır.
 
-use outlook_core::ids::{AccountId, AddressBookId, ContactId};
-use outlook_core::model::{ContactEmail, ContactRecord, NewAddressBook};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, AddressBookId, ContactId};
+use rustlook_core::model::{ContactEmail, ContactRecord, NewAddressBook};
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use sqlx::Row;
 use std::collections::HashSet;

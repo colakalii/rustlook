@@ -2,11 +2,11 @@
 //! güven ayarlarını ve proxy'yi kullanır.
 
 use super::connector::NetConfig;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::Arc;
 
 /// Kullanıcı aracısı (kimlik bilgisi veya kişisel veri içermez).
-pub const USER_AGENT: &str = concat!("outlookrust/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("Rustlook/", env!("CARGO_PKG_VERSION"));
 
 /// Ağ ayarlarından `reqwest` istemcisi kurar.
 ///

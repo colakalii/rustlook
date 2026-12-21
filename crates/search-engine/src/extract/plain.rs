@@ -2,8 +2,8 @@
 
 use super::{ExtractFormat, ExtractLimits, ExtractOutcome};
 use crate::html_text::html_to_text;
-use outlook_core::ports::BoxedAsyncRead;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::BoxedAsyncRead;
+use rustlook_core::{DomainError, DomainResult};
 use tokio::io::AsyncReadExt;
 
 pub(super) async fn extract(

@@ -14,8 +14,8 @@ pub(super) mod reminders;
 pub(super) mod tasks;
 
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, CategoryId};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, CategoryId};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Karşılaştırma için e-posta adresi: `mailto:` öneki atılır, küçük harfe çevrilir.

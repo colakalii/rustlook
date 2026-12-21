@@ -3,10 +3,10 @@
 
 use crate::imap::commands::result_for_error;
 use crate::smtp::{Envelope, SmtpTransport};
-use outlook_core::ids::{FolderId, MessageId};
-use outlook_core::model::{CommandResult, LeasedCommand, MovePayload, OpKind, SendPayload, SetFlagsPayload, SyncFolder};
-use outlook_core::ports::{BoxedAsyncRead, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{FolderId, MessageId};
+use rustlook_core::model::{CommandResult, LeasedCommand, MovePayload, OpKind, SendPayload, SetFlagsPayload, SyncFolder};
+use rustlook_core::ports::{BoxedAsyncRead, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 
 /// Bulut işçisinin kiraladığı komutlar (gönderim dahil: SMTP işçisi gerekmez).
@@ -16,7 +16,7 @@ pub const CLOUD_OPS: &[OpKind] = &[OpKind::SetFlags, OpKind::Move, OpKind::Send]
 #[async_trait::async_trait]
 pub trait ItemCommands: Send + Sync + 'static {
     /// Bayrakları değiştirir.
-    async fn set_flags(&self, item_id: &str, change: &outlook_core::model::FlagChange) -> DomainResult<()>;
+    async fn set_flags(&self, item_id: &str, change: &rustlook_core::model::FlagChange) -> DomainResult<()>;
 
     /// Taşır; hedefteki kimliği döndürür.
     async fn move_item(&self, item_id: &str, destination_folder_id: &str) -> DomainResult<String>;
@@ -190,8 +190,8 @@ mod large_send_tests {
     use super::*;
     use crate::smtp::SendReport;
     use crate::test_support::Harness;
-    use outlook_core::ids::CommandId;
-    use outlook_core::model::TargetKind;
+    use rustlook_core::ids::CommandId;
+    use rustlook_core::model::TargetKind;
     use std::sync::Mutex;
     use tokio::io::AsyncReadExt;
 
@@ -200,7 +200,7 @@ mod large_send_tests {
 
     #[async_trait::async_trait]
     impl ItemCommands for Tiny {
-        async fn set_flags(&self, _: &str, _: &outlook_core::model::FlagChange) -> DomainResult<()> {
+        async fn set_flags(&self, _: &str, _: &rustlook_core::model::FlagChange) -> DomainResult<()> {
             Ok(())
         }
         async fn move_item(&self, id: &str, _: &str) -> DomainResult<String> {
@@ -228,7 +228,7 @@ mod large_send_tests {
         }
     }
 
-    fn command(blob: outlook_core::model::BlobHash, size: u64) -> LeasedCommand {
+    fn command(blob: rustlook_core::model::BlobHash, size: u64) -> LeasedCommand {
         let payload = SendPayload {
             raw_blob: blob,
             size_bytes: size,
@@ -241,10 +241,10 @@ mod large_send_tests {
         };
         LeasedCommand {
             id: CommandId::new(),
-            account_id: outlook_core::ids::AccountId::new(),
+            account_id: rustlook_core::ids::AccountId::new(),
             op_kind: OpKind::Send,
             target_kind: TargetKind::Message,
-            target_id: outlook_core::ids::MessageId::new().as_uuid(),
+            target_id: rustlook_core::ids::MessageId::new().as_uuid(),
             payload: serde_json::to_value(payload).unwrap(),
             idempotency_key: "k".into(),
             attempt: 1,

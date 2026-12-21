@@ -3,7 +3,7 @@
 //! uygulanır.
 
 use super::proxy::{Proxy, establish_tunnel};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use rustls::client::ClientConfig;
 use rustls_pki_types::ServerName;
 use std::fmt;

@@ -4,8 +4,8 @@
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use zeroize::Zeroizing;
 
 fn reject_separators(value: &[u8], what: &str) -> DomainResult<()> {

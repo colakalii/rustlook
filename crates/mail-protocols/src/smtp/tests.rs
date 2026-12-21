@@ -9,9 +9,9 @@ use super::sender::{SmtpSender, SmtpTransport};
 use crate::auth::Credentials;
 use crate::net::{BoxedIo, Endpoint, Security};
 use crate::test_support::{Harness, connector_with_roots, test_pki};
-use outlook_core::model::{CommandState, DsnRequest, NewCommand, OpKind, SendPayload, TargetKind};
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{CommandState, DsnRequest, NewCommand, OpKind, SendPayload, TargetKind};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::{Arc, Mutex};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::TcpListener;
@@ -177,7 +177,7 @@ fn envelope(recipients: &[&str]) -> Envelope {
     }
 }
 
-fn body(text: &[u8]) -> outlook_core::ports::BoxedAsyncRead {
+fn body(text: &[u8]) -> rustlook_core::ports::BoxedAsyncRead {
     Box::pin(std::io::Cursor::new(text.to_vec()))
 }
 
@@ -307,7 +307,7 @@ struct FakeTransport {
 
 #[async_trait::async_trait]
 impl SmtpTransport for FakeTransport {
-    async fn send(&self, envelope: &Envelope, _size: u64, mut message: outlook_core::ports::BoxedAsyncRead) -> DomainResult<super::SendReport> {
+    async fn send(&self, envelope: &Envelope, _size: u64, mut message: rustlook_core::ports::BoxedAsyncRead) -> DomainResult<super::SendReport> {
         let mut data = Vec::new();
         message.read_to_end(&mut data).await.unwrap();
         self.received.lock().unwrap().push((envelope.clone(), data));
@@ -319,7 +319,7 @@ impl SmtpTransport for FakeTransport {
     }
 }
 
-async fn enqueue_send(h: &Harness, raw: &[u8]) -> outlook_core::ids::CommandId {
+async fn enqueue_send(h: &Harness, raw: &[u8]) -> rustlook_core::ids::CommandId {
     let blob = h.storage.store_blob(std::io::Cursor::new(raw.to_vec())).await.unwrap();
     let payload = SendPayload {
         raw_blob: blob.hash,
@@ -337,7 +337,7 @@ async fn enqueue_send(h: &Harness, raw: &[u8]) -> outlook_core::ids::CommandId {
             account_id: h.account,
             op_kind: OpKind::Send,
             target_kind: TargetKind::Message,
-            target_id: outlook_core::ids::MessageId::new().as_uuid(),
+            target_id: rustlook_core::ids::MessageId::new().as_uuid(),
             payload: serde_json::to_value(&payload).unwrap(),
             rollback: None,
             idempotency_key: None,

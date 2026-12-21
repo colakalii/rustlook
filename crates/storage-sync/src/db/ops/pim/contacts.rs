@@ -3,9 +3,9 @@
 use super::{dirty, normalize_address, position, required};
 use crate::db::ops::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, AddressBookId, ContactId};
-use outlook_core::model::{ContactRecord, NewAddressBook};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, AddressBookId, ContactId};
+use rustlook_core::model::{ContactRecord, NewAddressBook};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 async fn book_account(conn: &mut SqliteConnection, id: AddressBookId) -> DomainResult<AccountId> {

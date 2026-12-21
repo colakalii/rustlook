@@ -5,11 +5,11 @@
 mod common;
 
 use common::{Harness, T0, message};
-use outlook_core::DomainError;
-use outlook_core::ids::AccountId;
-use outlook_core::model::{CommandResult, CommandState, FlagChange, FolderRole, NewCommand, OpKind, TargetKind};
+use rustlook_core::DomainError;
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::{CommandResult, CommandState, FlagChange, FolderRole, NewCommand, OpKind, TargetKind};
 
-fn command(account_id: AccountId, target: uuid::Uuid, depends_on: Option<outlook_core::ids::CommandId>) -> NewCommand {
+fn command(account_id: AccountId, target: uuid::Uuid, depends_on: Option<rustlook_core::ids::CommandId>) -> NewCommand {
     NewCommand {
         account_id,
         op_kind: OpKind::CreateFolder,
@@ -98,7 +98,7 @@ async fn permanent_failure_rolls_back_and_cancels_dependents() {
 
     let mut rolled_back = false;
     while let Ok(event) = events.try_recv() {
-        if let outlook_core::SystemEvent::CommandUpdated { command_id, rolled_back: rb, .. } = event {
+        if let rustlook_core::SystemEvent::CommandUpdated { command_id, rolled_back: rb, .. } = event {
             rolled_back |= command_id == flags_cmd && rb;
         }
     }

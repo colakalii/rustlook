@@ -1,7 +1,7 @@
 //! OpenPGP (RFC 4880/9580, rPGP): anahtar içe aktarma, ayrık imza,
 //! şifreleme ve çözme. PGP/MIME (RFC 3156) sarmalayıcıları [`super::mime`]'dadır.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use pgp::composed::{
     ArmorOptions, DecryptionOptions, Deserializable, DetachedSignature, Message, MessageBuilder, SignedPublicKey, SignedSecretKey, TheRing,
 };

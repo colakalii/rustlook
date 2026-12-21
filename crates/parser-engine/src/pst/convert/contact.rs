@@ -3,7 +3,7 @@
 use super::super::props::PSETID_ADDRESS;
 use super::super::{PstAttachmentData, PstItem};
 use super::{date_of, plain_body};
-use outlook_core::model::{ContactEmail, ContactPhone, ContactRecord};
+use rustlook_core::model::{ContactEmail, ContactPhone, ContactRecord};
 
 /// Dönüştürülmüş kişi.
 #[derive(Debug, Clone, PartialEq, Eq)]

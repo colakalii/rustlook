@@ -1,12 +1,12 @@
 //! Çevrimdışı kuyruktaki IMAP komutlarının (bayrak, taşıma, yükleme) sunucuda yürütülmesi.
 
 use super::session::{ANSWERED, FLAGGED, FORWARDED, ImapSession, SEEN, StoreMode};
-use outlook_core::ids::{FolderId, MessageId};
-use outlook_core::model::{
+use rustlook_core::ids::{FolderId, MessageId};
+use rustlook_core::model::{
     AppendPayload, CommandResult, LeasedCommand, MovePayload, OpKind, SetFlagsPayload, SyncFolder,
 };
-use outlook_core::ports::MailSyncStore;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::MailSyncStore;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 
 /// IMAP işçisinin kiraladığı komut türleri.

@@ -6,7 +6,7 @@
 
 <p align="center">
   A fast, local-first desktop email and calendar client written in Rust.<br>
-  Familiar Outlook-style layout, your mail stored safely on your own disk.
+  Classic desktop layout, compatible with Outlook PST files, your mail stored safely on your own disk.
 </p>
 
 <p align="center">
@@ -19,15 +19,18 @@
 
 ## Why Rustlook?
 
-Rustlook started as a way to escape constantly corrupting Outlook PST files. It keeps every
-message, attachment and calendar item in a crash-safe, encrypted local database, talks to
-standard mail servers (IMAP, POP3, SMTP, Gmail), and offers the ribbon, folder pane and
-reading pane that Outlook users already know. It is built with Rust for the core and
+Rustlook started as a way to move away from PST files that kept getting corrupted. It imports
+your existing Outlook PST files, keeps every message, attachment and calendar item in a
+crash-safe, encrypted local database, talks to standard mail servers (IMAP, POP3, SMTP, Gmail),
+and uses a classic desktop mail layout with a ribbon, folder pane and reading pane. It is built with Rust for the core and
 [Tauri 2](https://tauri.app) + React for the interface, so the installer is around 10 MB and
 the app starts in a moment.
 
-> Rustlook is an independent open-source project. It is not affiliated with, endorsed by or
-> connected to Microsoft. "Outlook" is used only to describe compatibility and familiarity.
+> **Rustlook is an independent open-source project and is not affiliated with, endorsed by or
+> sponsored by Microsoft Corporation.** Microsoft, Outlook and Microsoft 365 are trademarks of the
+> Microsoft group of companies; they are mentioned only to describe file and service
+> compatibility (for example PST import). Rustlook is not a copy of Outlook and contains no
+> Microsoft code, icons or artwork.
 
 ## Features
 
@@ -61,7 +64,7 @@ the app starts in a moment.
 ### Data safety
 - SQLite (WAL) with a single-writer actor, crash recovery and **SQLCipher encryption**; message
   bodies live in an encrypted, content-addressed blob store.
-- **Outlook PST import** (mail, calendar, contacts, contact groups, tasks, notes) that is
+- **Import of Outlook PST files** (mail, calendar, contacts, contact groups, tasks, notes) that is
   resumable if interrupted. The core also writes mbox/EML exports.
 - **Encrypted automatic backups** (daily / every 3 days / weekly) with a retention count.
 - Move the whole data store to another drive from *File → Data files*; the move is verified
@@ -71,7 +74,7 @@ the app starts in a moment.
 - S/MIME and OpenPGP support in the security core.
 
 ### Desktop integration
-- Outlook-style ribbon, folder pane, reading pane (right/bottom/off) and status bar.
+- Ribbon, folder pane, reading pane (right/bottom/off) and status bar.
 - Close to the notification area and keep receiving mail; automatic Send/Receive interval.
 - Signed updates from an HTTPS endpoint or a local network share (minisign signature check).
 - **Four interface languages: English, Turkish, German and Spanish.** Pick one in the installer
@@ -134,7 +137,7 @@ apps/desktop/            Tauri 2 shell (Rust) + React/TypeScript interface
   src/i18n.ts            interface languages (Turkish source strings → en/de/es tables)
   src-tauri/             window, tray, updater, data-folder relocation, language, bridge
 crates/
-  outlook-core/          domain types, typed IDs, errors, event bus, ports
+  rustlook-core/          domain types, typed IDs, errors, event bus, ports
   mail-protocols/        IMAP, POP3, SMTP, Gmail OAuth, Microsoft Graph, EWS, meetings
   parser-engine/         MIME, charsets, TNEF, iCalendar/vCard, PST import, export
   storage-sync/          SQLite/SQLCipher storage, encrypted blob store, queue, backups
@@ -172,6 +175,13 @@ macOS and Linux packages.
 
 Issues and pull requests are welcome. Please run `cargo test --workspace` and
 `npm run typecheck` (in `apps/desktop`) before opening a pull request.
+
+## Acknowledgements
+
+PST reading uses the [`outlook-pst`](https://crates.io/crates/outlook-pst) crate
+([microsoft/outlook-pst-rs](https://github.com/microsoft/outlook-pst-rs)), published under the
+MIT license. All other dependencies are listed in `Cargo.lock` and `apps/desktop/package-lock.json`
+with their own licenses.
 
 ## License
 

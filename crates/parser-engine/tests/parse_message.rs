@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::DomainResult;
-use outlook_core::model::Importance;
+use rustlook_core::DomainResult;
+use rustlook_core::model::Importance;
 use parser_engine::mime::{AttachmentSource, MemorySink, PartSink, SinkPart, parse_message};
 use parser_engine::{ParseLimits, ParseWarning};
 use std::io::Cursor;

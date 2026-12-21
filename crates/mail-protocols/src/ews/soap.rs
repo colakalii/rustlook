@@ -3,7 +3,7 @@
 //!
 //! Büyük içerik (MIME) bu DOM'dan geçmez; bkz. [`super::mime`].
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use quick_xml::events::Event;
 use quick_xml::reader::Reader;
 

@@ -15,8 +15,8 @@ use crate::net::BoxedIo;
 use async_imap::extensions::idle::IdleResponse;
 use async_imap::imap_proto::rfc4315::UidSetMember;
 use async_imap::imap_proto::{AttributeValue, MailboxDatum, NameAttribute, Response, ResponseCode, Status};
-use outlook_core::model::FolderRole;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::FolderRole;
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::sync::Notify;
 use tokio_util::sync::CancellationToken;
@@ -451,7 +451,7 @@ impl ImapSession for AsyncImapSession {
         mailbox: &str,
         flags: &[&str],
         size: u64,
-        message: outlook_core::ports::BoxedAsyncRead,
+        message: rustlook_core::ports::BoxedAsyncRead,
     ) -> DomainResult<Option<u32>> {
         let name = quote(mailbox)?;
         if flags.iter().any(|f| f.bytes().any(|b| !(b == b'\\' || b == b'$' || b.is_ascii_alphanumeric()))) {

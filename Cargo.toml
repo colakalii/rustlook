@@ -1,12 +1,12 @@
 # =============================================================================
-# Outlook-RS — kök workspace manifestosu
+# Rustlook — kök workspace manifestosu
 # Sürümler crates.io'dan 2026-12-14 tarihinde doğrulandı.
 # =============================================================================
 
 [workspace]
 resolver = "3"
 members = [
-    "crates/outlook-core",
+    "crates/rustlook-core",
     "crates/mail-protocols",
     "crates/parser-engine",
     "crates/storage-sync",
@@ -64,7 +64,7 @@ print_stderr           = "warn"
 # -----------------------------------------------------------------------------
 [workspace.dependencies]
 # --- İç crate'ler ---
-outlook-core   = { path = "crates/outlook-core" }
+rustlook-core   = { path = "crates/rustlook-core" }
 mail-protocols = { path = "crates/mail-protocols" }
 parser-engine  = { path = "crates/parser-engine" }
 storage-sync   = { path = "crates/storage-sync" }

@@ -1,8 +1,8 @@
 use super::*;
 use chrono::{NaiveDate, TimeZone};
 use chrono_tz::Tz;
-use outlook_core::ids::{CalendarId, EventId};
-use outlook_core::model::{EventVisibility, MyResponse, ShowAs};
+use rustlook_core::ids::{CalendarId, EventId};
+use rustlook_core::model::{EventVisibility, MyResponse, ShowAs};
 
 const HOUR: i64 = 3_600_000;
 const DAY: i64 = 24 * HOUR;

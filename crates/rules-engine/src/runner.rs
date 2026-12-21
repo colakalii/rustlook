@@ -5,8 +5,8 @@ use crate::compile::{RuleIssue, RuleSet};
 use crate::facts::MailFacts;
 use crate::model::{Direction, Rule};
 use crate::planner::{ActionPlan, Evaluation, PlanContext, PriorApplication, ReplyGuard};
-use outlook_core::DomainResult;
-use outlook_core::ids::{AccountId, MessageId, RuleId};
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, MessageId, RuleId};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -150,7 +150,7 @@ mod tests {
     use crate::facts::BodyText;
     use crate::model::{Condition, ConditionField, Operator, RuleAction};
     use crate::planner::RuleOutcome;
-    use outlook_core::model::EmailAddress;
+    use rustlook_core::model::EmailAddress;
 
     #[derive(Default)]
     struct MemStore {

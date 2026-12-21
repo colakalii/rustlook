@@ -9,11 +9,11 @@ use crate::calendar::CalendarService;
 use crate::ical::{self, IcsCalendar, IcsEvent, Method};
 use crate::store;
 use chrono_tz::Tz;
-use outlook_core::ids::{CalendarId, EventId, MessageId};
-use outlook_core::model::{
+use rustlook_core::ids::{CalendarId, EventId, MessageId};
+use rustlook_core::model::{
     AttendeeRole, AttendeeStatus, BlobHash, EventAttendee, EventRecord, EventStatus, MyResponse, ShowAs,
 };
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 
 /// Takvim eki için okunacak en büyük metin.

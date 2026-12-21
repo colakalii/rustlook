@@ -5,9 +5,9 @@
 //! Birden fazla konuşma eşleşirse en eskisinde (UUIDv7 sırası) birleştirilir.
 
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, ThreadId};
-use outlook_core::model::{NewMessage, normalize_subject};
-use outlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, ThreadId};
+use rustlook_core::model::{NewMessage, normalize_subject};
+use rustlook_core::DomainResult;
 use sqlx::{Row, SqliteConnection};
 
 /// `Message-ID` değerini karşılaştırma biçimine getirir: boşluk ve `<>` atılır.

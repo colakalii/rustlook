@@ -13,7 +13,7 @@ use mail_builder::headers::address::Address;
 use mail_builder::headers::date::Date;
 use mail_builder::headers::raw::Raw;
 use mail_builder::mime::MimePart;
-use outlook_core::model::{Importance, MessageFlags};
+use rustlook_core::model::{Importance, MessageFlags};
 
 /// Dönüştürülmüş e-posta.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -5,7 +5,7 @@
 //! randevunun saat dilimi gerekir, bu yüzden çıktı yerel tarih/saat taşır.
 
 use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Değiştirilmiş tek oluşum (istisna).
 #[derive(Debug, Clone, PartialEq, Eq)]

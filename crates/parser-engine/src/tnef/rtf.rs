@@ -5,7 +5,7 @@
 //! kontrol baytının 8 biti sırasıyla "düz bayt" veya "sözlükten (konum, uzunluk)
 //! kopya" belirtir. Sıkıştırılmış veri CRC-32 ile doğrulanır.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 const MAGIC_COMPRESSED: u32 = 0x7546_5A4C; // "LZFu"
 const MAGIC_UNCOMPRESSED: u32 = 0x414C_454D; // "MELA"

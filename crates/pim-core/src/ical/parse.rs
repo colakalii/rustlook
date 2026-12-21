@@ -4,8 +4,8 @@ use super::time::{TzFallbacks, etc_zone_for_offset, parse_duration, parse_offset
 use super::{BusyPeriod, IcalTime, IcsCalendar, IcsEvent, IcsFreeBusy, IcsPerson, IcsTodo, Method};
 use crate::contentline::{ContentLine, LineLimits, parse_lines};
 use chrono::Duration;
-use outlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, EventVisibility, ShowAs, TaskPriority, TaskStatus};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, EventVisibility, ShowAs, TaskPriority, TaskStatus};
+use rustlook_core::{DomainError, DomainResult};
 
 /// Ayrıştırma seçenekleri.
 #[derive(Debug, Clone, Copy)]

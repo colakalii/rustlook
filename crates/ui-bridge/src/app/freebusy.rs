@@ -4,9 +4,9 @@
 //! POP3) dış katılımcılar "bilinmiyor" döner.
 
 use mail_protocols::availability::{AvailabilityService, BusyStatus};
-use outlook_core::DomainResult;
-use outlook_core::ids::AccountId;
-use outlook_core::model::ShowAs;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::ShowAs;
 use pim_core::freebusy::{local_busy, merge_busy};
 use pim_core::ical::BusyPeriod;
 use std::collections::HashMap;

@@ -14,7 +14,7 @@ pub use parse::{ParseOptions, event_end_ms, parse_calendar};
 pub use time::IcalTime;
 
 use chrono::Duration;
-use outlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, EventVisibility, ShowAs, TaskPriority, TaskStatus};
+use rustlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, EventVisibility, ShowAs, TaskPriority, TaskStatus};
 
 /// iTIP yöntemi (`METHOD`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

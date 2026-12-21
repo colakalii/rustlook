@@ -5,9 +5,9 @@
 //! Böylece ek ne kadar büyük olursa olsun bellekte en fazla boru tamponu kadar
 //! veri bulunur.
 
-use outlook_core::model::BlobRef;
-use outlook_core::ports::MailSyncStore;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::BlobRef;
+use rustlook_core::ports::MailSyncStore;
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::mime::{PartSink, SinkPart};
 use std::io;
 use std::pin::Pin;

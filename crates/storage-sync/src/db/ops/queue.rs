@@ -5,9 +5,9 @@ use super::{Applied, OpContext, WriteOutcome, thread};
 use crate::db::codec::{get, get_enum};
 use crate::error::{db_err, json_err};
 use crate::queue::{MoveRollback, SetFlagsRollback, backoff_delay_ms, random_jitter};
-use outlook_core::ids::{AccountId, CommandId, MessageId};
-use outlook_core::model::{CommandResult, CommandState, LeasedCommand, NewCommand, OpKind, TargetKind};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, CommandId, MessageId};
+use rustlook_core::model::{CommandResult, CommandState, LeasedCommand, NewCommand, OpKind, TargetKind};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 use sqlx::sqlite::SqliteRow;
 

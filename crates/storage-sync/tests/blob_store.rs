@@ -5,8 +5,8 @@
 mod common;
 
 use common::{Harness, noise};
-use outlook_core::DomainError;
-use outlook_core::model::BlobHash;
+use rustlook_core::DomainError;
+use rustlook_core::model::BlobHash;
 use std::io::Cursor;
 use tokio::io::AsyncReadExt;
 
@@ -96,7 +96,7 @@ async fn small_blobs_live_in_pack_not_files() {
 #[tokio::test]
 async fn legacy_loose_files_are_packed_on_open() {
     let dir = tempfile::tempdir().unwrap();
-    let clock = std::sync::Arc::new(outlook_core::ports::ManualClock::new(common::T0));
+    let clock = std::sync::Arc::new(rustlook_core::ports::ManualClock::new(common::T0));
     let keys = common::test_keys();
     let (events, _) = tokio::sync::broadcast::channel(64);
     // Eski davranış: her blob ayrı dosya.

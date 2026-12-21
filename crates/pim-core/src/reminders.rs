@@ -9,10 +9,10 @@
 //! yeniden kurulur, değilse bir kez çalar.
 
 use crate::store;
-use outlook_core::ids::ReminderId;
-use outlook_core::model::{ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger, TaskStatus};
-use outlook_core::ports::Clock;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::ReminderId;
+use rustlook_core::model::{ReminderRecord, ReminderState, ReminderTarget, ReminderTrigger, TaskStatus};
+use rustlook_core::ports::Clock;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use std::sync::Arc;
 use std::time::Duration;
 use storage_sync::Storage;

@@ -12,14 +12,14 @@
 use super::ops::{self, Applied, OpContext, RecoveryReport, WriteOp, WriteOutcome};
 use crate::blob::BlobStore;
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, CommandId, FolderId, ImportRunId, MessageId};
-use outlook_core::model::{
+use rustlook_core::ids::{AccountId, CommandId, FolderId, ImportRunId, MessageId};
+use rustlook_core::model::{
     ImportRun, ImportRunState, ImportedItem,
     BlobHash, BlobRef, CommandResult, CommandState, CursorKind, FlagChange, FolderSyncState, LeasedCommand,
     NewAccount, NewCommand, NewFolder, NewMessage, OpKind, RemoteFlagUpdate, RemoteItemUpdate,
 };
-use outlook_core::ports::Clock;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ports::Clock;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::{Connection, SqliteConnection};
 use std::sync::Arc;
 use tokio::sync::{broadcast, mpsc, oneshot};
@@ -208,7 +208,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Ad/adres boşsa, çok üye varsa veya depolama hatası.
-    pub async fn save_contact_group(&self, group: outlook_core::model::ContactGroup) -> DomainResult<i64> {
+    pub async fn save_contact_group(&self, group: rustlook_core::model::ContactGroup) -> DomainResult<i64> {
         let revision = self.execute_count(WriteOp::SaveContactGroup(Box::new(group))).await?;
         Ok(i64::try_from(revision).unwrap_or(i64::MAX))
     }
@@ -217,7 +217,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_contact_group(&self, id: outlook_core::ids::ContactGroupId) -> DomainResult<bool> {
+    pub async fn delete_contact_group(&self, id: rustlook_core::ids::ContactGroupId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteContactGroup(id)).await? > 0)
     }
 
@@ -229,9 +229,9 @@ impl WriterHandle {
         &self,
         account_id: AccountId,
         names: Vec<(String, String)>,
-    ) -> DomainResult<Vec<outlook_core::ids::CategoryId>> {
+    ) -> DomainResult<Vec<rustlook_core::ids::CategoryId>> {
         match self.execute(WriteOp::EnsureCategories { account_id, names }).await? {
-            WriteOutcome::Ids(ids) => Ok(ids.into_iter().map(outlook_core::ids::CategoryId::from_uuid).collect()),
+            WriteOutcome::Ids(ids) => Ok(ids.into_iter().map(rustlook_core::ids::CategoryId::from_uuid).collect()),
             other => Err(unexpected(&other)),
         }
     }
@@ -243,7 +243,7 @@ impl WriterHandle {
     pub async fn add_message_categories(
         &self,
         message_ids: Vec<MessageId>,
-        category_ids: Vec<outlook_core::ids::CategoryId>,
+        category_ids: Vec<rustlook_core::ids::CategoryId>,
     ) -> DomainResult<u64> {
         self.execute_count(WriteOp::AddMessageCategories { message_ids, category_ids }).await
     }
@@ -252,7 +252,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Değerler geçersizse veya depolama hatası.
-    pub async fn save_backup_schedule(&self, schedule: outlook_core::model::BackupSchedule) -> DomainResult<()> {
+    pub async fn save_backup_schedule(&self, schedule: rustlook_core::model::BackupSchedule) -> DomainResult<()> {
         self.execute_done(WriteOp::SaveBackupSchedule(Box::new(schedule))).await
     }
 
@@ -262,7 +262,7 @@ impl WriterHandle {
     /// Ayar yoksa veya depolama hatası.
     pub async fn record_backup_run(
         &self,
-        status: outlook_core::model::BackupRunStatus,
+        status: rustlook_core::model::BackupRunStatus,
         file: Option<String>,
         error: Option<String>,
     ) -> DomainResult<()> {
@@ -430,7 +430,7 @@ impl WriterHandle {
     /// Ek yoksa [`DomainError::NotFound`].
     pub async fn complete_text_extraction(
         &self,
-        attachment_id: outlook_core::ids::AttachmentId,
+        attachment_id: rustlook_core::ids::AttachmentId,
         result: ops::TextExtraction,
     ) -> DomainResult<()> {
         self.execute_done(WriteOp::CompleteTextExtraction { attachment_id, result }).await
@@ -458,7 +458,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Ad boşsa, saat dilimi bilinmiyorsa veya takvim başka hesaba aitse.
-    pub async fn upsert_calendar(&self, calendar: outlook_core::model::NewCalendar) -> DomainResult<()> {
+    pub async fn upsert_calendar(&self, calendar: rustlook_core::model::NewCalendar) -> DomainResult<()> {
         self.execute_done(WriteOp::UpsertCalendar(calendar)).await
     }
 
@@ -466,7 +466,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Doğrulama (UID, zaman sırası, saat dilimi, istisna kuralları) veya şema hatası.
-    pub async fn save_event(&self, event: outlook_core::model::EventRecord) -> DomainResult<i64> {
+    pub async fn save_event(&self, event: rustlook_core::model::EventRecord) -> DomainResult<i64> {
         let revision = self.execute_count(WriteOp::SaveEvent(Box::new(event))).await?;
         Ok(i64::try_from(revision).unwrap_or(i64::MAX))
     }
@@ -475,7 +475,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_event(&self, id: outlook_core::ids::EventId) -> DomainResult<bool> {
+    pub async fn delete_event(&self, id: rustlook_core::ids::EventId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteEvent(id)).await? > 0)
     }
 
@@ -485,8 +485,8 @@ impl WriterHandle {
     /// Seri yoksa veya sınır aşılırsa.
     pub async fn replace_event_instances(
         &self,
-        master: outlook_core::ids::EventId,
-        instances: Vec<outlook_core::model::EventInstance>,
+        master: rustlook_core::ids::EventId,
+        instances: Vec<rustlook_core::model::EventInstance>,
     ) -> DomainResult<u64> {
         self.execute_count(WriteOp::ReplaceEventInstances { master, instances }).await
     }
@@ -495,7 +495,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Doğrulama veya depolama hatası.
-    pub async fn upsert_address_book(&self, book: outlook_core::model::NewAddressBook) -> DomainResult<()> {
+    pub async fn upsert_address_book(&self, book: rustlook_core::model::NewAddressBook) -> DomainResult<()> {
         self.execute_done(WriteOp::UpsertAddressBook(book)).await
     }
 
@@ -503,7 +503,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Doğrulama veya depolama hatası.
-    pub async fn save_contact(&self, contact: outlook_core::model::ContactRecord) -> DomainResult<i64> {
+    pub async fn save_contact(&self, contact: rustlook_core::model::ContactRecord) -> DomainResult<i64> {
         let revision = self.execute_count(WriteOp::SaveContact(Box::new(contact))).await?;
         Ok(i64::try_from(revision).unwrap_or(i64::MAX))
     }
@@ -512,7 +512,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_contact(&self, id: outlook_core::ids::ContactId) -> DomainResult<bool> {
+    pub async fn delete_contact(&self, id: rustlook_core::ids::ContactId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteContact(id)).await? > 0)
     }
 
@@ -520,7 +520,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Doğrulama veya depolama hatası.
-    pub async fn upsert_task_list(&self, list: outlook_core::model::NewTaskList) -> DomainResult<()> {
+    pub async fn upsert_task_list(&self, list: rustlook_core::model::NewTaskList) -> DomainResult<()> {
         self.execute_done(WriteOp::UpsertTaskList(list)).await
     }
 
@@ -528,7 +528,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Doğrulama (başlık, tamamlanma tutarlılığı, alt görev döngüsü) veya depolama hatası.
-    pub async fn save_task(&self, task: outlook_core::model::TaskRecord) -> DomainResult<i64> {
+    pub async fn save_task(&self, task: rustlook_core::model::TaskRecord) -> DomainResult<i64> {
         let revision = self.execute_count(WriteOp::SaveTask(Box::new(task))).await?;
         Ok(i64::try_from(revision).unwrap_or(i64::MAX))
     }
@@ -537,7 +537,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_task(&self, id: outlook_core::ids::TaskId) -> DomainResult<bool> {
+    pub async fn delete_task(&self, id: rustlook_core::ids::TaskId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteTask(id)).await? > 0)
     }
 
@@ -545,7 +545,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Gövde çok büyükse veya not başka hesaba aitse.
-    pub async fn save_note(&self, note: outlook_core::model::NoteRecord) -> DomainResult<i64> {
+    pub async fn save_note(&self, note: rustlook_core::model::NoteRecord) -> DomainResult<i64> {
         let revision = self.execute_count(WriteOp::SaveNote(Box::new(note))).await?;
         Ok(i64::try_from(revision).unwrap_or(i64::MAX))
     }
@@ -554,7 +554,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_note(&self, id: outlook_core::ids::NoteId) -> DomainResult<bool> {
+    pub async fn delete_note(&self, id: rustlook_core::ids::NoteId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteNote(id)).await? > 0)
     }
 
@@ -564,8 +564,8 @@ impl WriterHandle {
     /// Sınır aşılırsa, öğe yoksa (FK) veya depolama hatası.
     pub async fn replace_reminders(
         &self,
-        target: outlook_core::model::ReminderTarget,
-        reminders: Vec<outlook_core::model::ReminderRecord>,
+        target: rustlook_core::model::ReminderTarget,
+        reminders: Vec<rustlook_core::model::ReminderRecord>,
     ) -> DomainResult<u64> {
         self.execute_count(WriteOp::ReplaceReminders { target, reminders }).await
     }
@@ -576,10 +576,10 @@ impl WriterHandle {
     /// Depolama hatası.
     pub async fn update_reminder(
         &self,
-        id: outlook_core::ids::ReminderId,
+        id: rustlook_core::ids::ReminderId,
         next_fire_at: Option<i64>,
         snoozed_until: Option<i64>,
-        state: outlook_core::model::ReminderState,
+        state: rustlook_core::model::ReminderState,
     ) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::UpdateReminder { id, next_fire_at, snoozed_until, state }).await? > 0)
     }
@@ -588,7 +588,7 @@ impl WriterHandle {
     ///
     /// # Errors
     /// Depolama hatası.
-    pub async fn delete_rule(&self, id: outlook_core::ids::RuleId) -> DomainResult<bool> {
+    pub async fn delete_rule(&self, id: rustlook_core::ids::RuleId) -> DomainResult<bool> {
         Ok(self.execute_count(WriteOp::DeleteRule(id)).await? > 0)
     }
 

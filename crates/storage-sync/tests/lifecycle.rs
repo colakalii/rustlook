@@ -5,9 +5,9 @@
 mod common;
 
 use common::{Harness, T0, message, noise};
-use outlook_core::SystemEvent;
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{CommandState, FolderRole, NewFolder};
+use rustlook_core::SystemEvent;
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{CommandState, FolderRole, NewFolder};
 use std::io::Cursor;
 
 #[tokio::test]
@@ -140,5 +140,5 @@ async fn shutdown_is_idempotent_and_rejects_new_writes() {
     h.storage.shutdown().await.unwrap();
     h.storage.shutdown().await.unwrap();
     let result = h.storage.writer().release_expired_leases().await;
-    assert!(matches!(result, Err(outlook_core::DomainError::Shutdown(_))));
+    assert!(matches!(result, Err(rustlook_core::DomainError::Shutdown(_))));
 }

@@ -2,14 +2,14 @@
 
 #![allow(dead_code, unreachable_pub, clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use outlook_core::SystemEvent;
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::model::{
+use rustlook_core::SystemEvent;
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::model::{
     AccountKind, AuthKind, BodyState, EmailAddress, FolderRole, Importance, MessageFlags, NewAccount, NewFolder,
     NewMessage,
 };
-use outlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
+use rustlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
 use std::sync::Arc;
 use storage_sync::Storage;
 use storage_sync::db::ops::RecoveryReport;

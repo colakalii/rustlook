@@ -2,9 +2,9 @@
 
 use super::{Applied, OpContext, WriteOutcome};
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, AttachmentId};
-use outlook_core::model::BlobHash;
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, AttachmentId};
+use rustlook_core::model::BlobHash;
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 
 /// Bir satırın indekslendiği/kaldırıldığı bildirimi.

@@ -5,8 +5,8 @@
 //! girdiğinde sayfalar kaymaz (sanal kaydırma için şart). Biçim sürümlüdür
 //! (`v1.`); UI imleci yorumlamaz, olduğu gibi geri yollar.
 
-use outlook_core::ids::MessageId;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::MessageId;
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use storage_sync::db::read_pool::{Page, PageCursor};
 

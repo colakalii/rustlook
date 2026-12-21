@@ -10,11 +10,11 @@ use crate::auth::AccessTokenSource;
 use crate::cloud::{CLOUD_OPS, execute};
 use crate::test_support::{Harness, connector_with_roots, sample_message};
 use base64::Engine as _;
-use outlook_core::model::{
+use rustlook_core::model::{
     CommandResult, FlagChange, FolderRole, MessageFlags, NewCommand, OpKind, SendPayload, TargetKind,
 };
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use serde_json::json;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -165,16 +165,16 @@ async fn expired_delta_link_restarts_round() {
         .await;
     let h = Harness::new().await;
     let store = h.store();
-    let folder = outlook_core::model::SyncFolder {
-        id: outlook_core::ids::FolderId::new(),
+    let folder = rustlook_core::model::SyncFolder {
+        id: rustlook_core::ids::FolderId::new(),
         remote_id: Some("f".into()),
         name: "F".into(),
         role: FolderRole::Custom,
         sync_enabled: true,
-        state: outlook_core::model::FolderSyncState::default(),
+        state: rustlook_core::model::FolderSyncState::default(),
     };
     store
-        .upsert_folder(outlook_core::model::NewFolder {
+        .upsert_folder(rustlook_core::model::NewFolder {
             id: folder.id,
             account_id: h.account,
             parent_id: None,
@@ -187,7 +187,7 @@ async fn expired_delta_link_restarts_round() {
     store
         .save_sync_cursor(
             h.account,
-            outlook_core::model::CursorKind::Folder,
+            rustlook_core::model::CursorKind::Folder,
             folder.id.as_uuid(),
             Some(format!("{uri}/v1.0/me/mailFolders/f/messages/delta?$deltatoken=OLD")),
         )
@@ -262,11 +262,11 @@ async fn commands_patch_flags_move_and_send_base64_mime() {
 
     let h = Harness::new().await;
     let store = h.store();
-    let inbox = outlook_core::ids::FolderId::new();
-    let archive = outlook_core::ids::FolderId::new();
+    let inbox = rustlook_core::ids::FolderId::new();
+    let archive = rustlook_core::ids::FolderId::new();
     for (id, remote, role) in [(inbox, "inbox-id", FolderRole::Inbox), (archive, "archive-id", FolderRole::Archive)] {
         store
-            .upsert_folder(outlook_core::model::NewFolder {
+            .upsert_folder(rustlook_core::model::NewFolder {
                 id,
                 account_id: h.account,
                 parent_id: None,
@@ -299,7 +299,7 @@ async fn commands_patch_flags_move_and_send_base64_mime() {
             account_id: h.account,
             op_kind: OpKind::Send,
             target_kind: TargetKind::Message,
-            target_id: outlook_core::ids::MessageId::new().as_uuid(),
+            target_id: rustlook_core::ids::MessageId::new().as_uuid(),
             payload: serde_json::to_value(SendPayload {
                 raw_blob: blob,
                 size_bytes: size,

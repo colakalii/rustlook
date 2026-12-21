@@ -7,7 +7,7 @@
 use super::transfer::TransferEncoding;
 use crate::cid::normalize_content_id;
 use mail_parser::{AddressList, HeaderName, HeaderValue, Headers, MessageParser};
-use outlook_core::model::{EmailAddress, Importance};
+use rustlook_core::model::{EmailAddress, Importance};
 
 /// `Content-Disposition`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

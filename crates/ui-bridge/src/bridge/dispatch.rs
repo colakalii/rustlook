@@ -9,8 +9,8 @@ use super::contract::{
 };
 use super::pagination::{self, CursorPage};
 use crate::runtime::AppRuntime;
-use outlook_core::ids::{FolderId, MessageId};
-use outlook_core::model::BackupSchedule;
+use rustlook_core::ids::{FolderId, MessageId};
+use rustlook_core::model::BackupSchedule;
 use pim_core::itip::Response;
 use pim_core::store;
 use security_vault::html::{HtmlPolicy, HtmlSanitizer, RemoteContent};
@@ -31,8 +31,8 @@ const MAX_BODY_BYTES: usize = 4 * 1024 * 1024;
 
 type BridgeResult = Result<Reply, BridgeError>;
 
-fn flagged(on: bool) -> outlook_core::model::FlagChange {
-    outlook_core::model::FlagChange { flagged: Some(on), ..Default::default() }
+fn flagged(on: bool) -> rustlook_core::model::FlagChange {
+    rustlook_core::model::FlagChange { flagged: Some(on), ..Default::default() }
 }
 
 fn follow_up_view(f: pim_core::follow_up::FollowUp) -> FollowUpView {
@@ -124,12 +124,12 @@ impl AppRuntime {
             Command::ScanOutlookAutocomplete => Ok(Reply::AutocompleteSources(
                 tokio::task::spawn_blocking(crate::app::autocomplete::scan)
                     .await
-                    .map_err(|e| outlook_core::DomainError::Validation(format!("tarama: {e}")))?,
+                    .map_err(|e| rustlook_core::DomainError::Validation(format!("tarama: {e}")))?,
             )),
             Command::InspectOutlookAutocomplete { path } => Ok(Reply::AutocompleteSources(vec![
                 tokio::task::spawn_blocking(move || crate::app::autocomplete::inspect(std::path::Path::new(&path)))
                     .await
-                    .map_err(|e| outlook_core::DomainError::Validation(format!("dosya: {e}")))??,
+                    .map_err(|e| rustlook_core::DomainError::Validation(format!("dosya: {e}")))??,
             ])),
             Command::ImportOutlookAutocomplete { path, account_id } => Ok(Reply::Count(
                 crate::app::autocomplete::import(&self.storage, account_id, std::path::Path::new(&path)).await?,
@@ -147,7 +147,7 @@ impl AppRuntime {
                 for chunk in ids.chunks(500) {
                     self.storage
                         .writer()
-                        .set_flags(chunk.to_vec(), outlook_core::model::FlagChange { read: Some(true), ..Default::default() })
+                        .set_flags(chunk.to_vec(), rustlook_core::model::FlagChange { read: Some(true), ..Default::default() })
                         .await?;
                 }
                 Ok(Reply::Count(count))
@@ -251,11 +251,11 @@ impl AppRuntime {
             }
             Command::AccountStatuses => Ok(Reply::AccountStatuses(self.accounts.statuses())),
             Command::TestAccount { draft, password } => {
-                self.accounts.test(&draft, &outlook_core::secret::Secret::from_text(&password)).await?;
+                self.accounts.test(&draft, &rustlook_core::secret::Secret::from_text(&password)).await?;
                 Ok(Reply::Done)
             }
             Command::AddAccount { draft, password } => {
-                let account_id = self.accounts.add(draft, outlook_core::secret::Secret::from_text(&password)).await?;
+                let account_id = self.accounts.add(draft, rustlook_core::secret::Secret::from_text(&password)).await?;
                 Ok(Reply::AccountAdded { account_id })
             }
             Command::GetGoogleClient => {
@@ -356,7 +356,7 @@ impl AppRuntime {
     async fn create_meeting(
         &self,
         provider: mail_protocols::meetings::MeetingProvider,
-        account_id: Option<outlook_core::ids::AccountId>,
+        account_id: Option<rustlook_core::ids::AccountId>,
         request: mail_protocols::meetings::MeetingRequest,
     ) -> BridgeResult {
         let hint = match account_id {
@@ -376,11 +376,11 @@ impl AppRuntime {
 
     async fn save_meeting_locally(
         &self,
-        account_id: Option<outlook_core::ids::AccountId>,
+        account_id: Option<rustlook_core::ids::AccountId>,
         request: &mail_protocols::meetings::MeetingRequest,
         created: &mail_protocols::meetings::MeetingCreated,
-    ) -> Result<Option<outlook_core::ids::EventId>, outlook_core::DomainError> {
-        use outlook_core::model::{AttendeeRole, AttendeeStatus, EventAttendee, EventRecord, EventStatus, EventVisibility, MyResponse, ShowAs};
+    ) -> Result<Option<rustlook_core::ids::EventId>, rustlook_core::DomainError> {
+        use rustlook_core::model::{AttendeeRole, AttendeeStatus, EventAttendee, EventRecord, EventStatus, EventVisibility, MyResponse, ShowAs};
         // Hesap seçilmediyse ilk hesap; hesabın takvimi yoksa (IMAP/POP
         // hesaplarında sunucu takvimi yok) yerel "Takvim" oluşturulur.
         let account = match account_id {
@@ -391,10 +391,10 @@ impl AppRuntime {
         let calendar = match store::default_calendar(&self.storage, account).await? {
             Some(id) => id,
             None => {
-                let id = outlook_core::ids::CalendarId::new();
+                let id = rustlook_core::ids::CalendarId::new();
                 self.storage
                     .writer()
-                    .upsert_calendar(outlook_core::model::NewCalendar {
+                    .upsert_calendar(rustlook_core::model::NewCalendar {
                         id,
                         account_id: account,
                         remote_id: None,
@@ -409,7 +409,7 @@ impl AppRuntime {
             }
         };
         let request = request.validated()?;
-        let id = outlook_core::ids::EventId::new();
+        let id = rustlook_core::ids::EventId::new();
         let join = &created.join_url;
         let description = match &request.description {
             Some(text) => format!("{text}\n\nToplantıya katıl: {join}"),
@@ -461,7 +461,7 @@ impl AppRuntime {
         Ok(Some(id))
     }
 
-    async fn save_attachment(&self, message_id: MessageId, attachment_id: outlook_core::ids::AttachmentId, path: &str) -> BridgeResult {
+    async fn save_attachment(&self, message_id: MessageId, attachment_id: rustlook_core::ids::AttachmentId, path: &str) -> BridgeResult {
         let attachment = self
             .storage
             .read()
@@ -474,11 +474,11 @@ impl AppRuntime {
         let mut reader = self.storage.blobs().open_reader(&hash).await?;
         let target = std::path::PathBuf::from(path);
         let partial = target.with_extension("olr-partial");
-        let mut file = tokio::fs::File::create(&partial).await.map_err(|e| outlook_core::DomainError::io("ek kaydı", &e))?;
-        tokio::io::copy(&mut reader, &mut file).await.map_err(|e| outlook_core::DomainError::io("ek kaydı", &e))?;
-        file.sync_all().await.map_err(|e| outlook_core::DomainError::io("ek kaydı", &e))?;
+        let mut file = tokio::fs::File::create(&partial).await.map_err(|e| rustlook_core::DomainError::io("ek kaydı", &e))?;
+        tokio::io::copy(&mut reader, &mut file).await.map_err(|e| rustlook_core::DomainError::io("ek kaydı", &e))?;
+        file.sync_all().await.map_err(|e| rustlook_core::DomainError::io("ek kaydı", &e))?;
         drop(file);
-        tokio::fs::rename(&partial, &target).await.map_err(|e| outlook_core::DomainError::io("ek kaydı", &e))?;
+        tokio::fs::rename(&partial, &target).await.map_err(|e| rustlook_core::DomainError::io("ek kaydı", &e))?;
         Ok(Reply::Done)
     }
 
@@ -581,7 +581,7 @@ impl AppRuntime {
     async fn search(
         &self,
         query: String,
-        accounts: Vec<outlook_core::ids::AccountId>,
+        accounts: Vec<rustlook_core::ids::AccountId>,
         folders: Vec<FolderId>,
         offset: usize,
         limit: u32,
@@ -604,7 +604,7 @@ impl AppRuntime {
             match self.storage.read().message_summary(hit.message_id).await {
                 Ok(summary) => items.push(summary),
                 // Dizin henüz silinmeyi görmediyse sonuç atlanır.
-                Err(outlook_core::DomainError::NotFound { .. }) => {}
+                Err(rustlook_core::DomainError::NotFound { .. }) => {}
                 Err(e) => return Err(e.into()),
             }
         }

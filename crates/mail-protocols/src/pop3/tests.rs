@@ -8,8 +8,8 @@ use super::sync::{Pop3Options, Pop3Retention, Pop3Synchronizer};
 use super::worker::{Pop3Worker, Pop3WorkerSettings};
 use crate::imap::WorkerStatus;
 use crate::test_support::{Harness, sample_message};
-use outlook_core::DomainError;
-use outlook_core::model::{FlagChange, FolderRole};
+use rustlook_core::DomainError;
+use rustlook_core::model::{FlagChange, FolderRole};
 use std::sync::Arc;
 use std::time::Duration;
 use tokio_util::sync::CancellationToken;
@@ -33,12 +33,12 @@ fn server_with(count: usize) -> MockPop3 {
     mock
 }
 
-async fn round(sync: &Pop3Synchronizer, mock: &MockPop3) -> outlook_core::DomainResult<super::Pop3SyncReport> {
+async fn round(sync: &Pop3Synchronizer, mock: &MockPop3) -> rustlook_core::DomainResult<super::Pop3SyncReport> {
     let mut session = mock.connect().await?;
     sync.sync(session.as_mut(), &CancellationToken::new()).await
 }
 
-async fn inbox(h: &Harness) -> outlook_core::ids::FolderId {
+async fn inbox(h: &Harness) -> rustlook_core::ids::FolderId {
     h.store()
         .sync_folders(h.account)
         .await

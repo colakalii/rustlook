@@ -4,7 +4,7 @@ use super::mime::{self, SecureKind};
 use super::pgp::{self, PgpPublicKey, PgpSecretKey, PgpSignatureReport};
 use super::smime::{self, KeyTransport, SignerReport, SmimeCertificate, SmimeIdentity};
 use super::MAX_SECURE_BYTES;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use zeroize::Zeroizing;
 
 /// En fazla iç içe güvenlik katmanı (imza içinde şifre içinde imza …).

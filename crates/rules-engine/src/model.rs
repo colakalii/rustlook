@@ -3,9 +3,9 @@
 //! Metin gösterimleri (`as_str`) `0003_rules_sync_search.sql` içindeki `CHECK`
 //! kısıtlarıyla birebir aynıdır; depolama katmanı satırları bu tiplere çevirir.
 
-use outlook_core::DomainError;
-use outlook_core::ids::{AccountId, CategoryId, FolderId, RuleId};
-use outlook_core::model::{EmailAddress, Importance};
+use rustlook_core::DomainError;
+use rustlook_core::ids::{AccountId, CategoryId, FolderId, RuleId};
+use rustlook_core::model::{EmailAddress, Importance};
 use std::fmt;
 use std::str::FromStr;
 

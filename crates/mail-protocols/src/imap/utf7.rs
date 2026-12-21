@@ -6,7 +6,7 @@
 use base64::Engine as _;
 use base64::alphabet::IMAP_MUTF7;
 use base64::engine::{GeneralPurpose, GeneralPurposeConfig, DecodePaddingMode};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 const ENGINE: GeneralPurpose = GeneralPurpose::new(
     &IMAP_MUTF7,

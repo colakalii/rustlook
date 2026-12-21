@@ -10,9 +10,9 @@
 //! raporda sayılır; uygulama önce gövdeleri indirmeyi önerebilir.
 
 use crate::store::db;
-use outlook_core::ids::{FolderId, MessageId};
-use outlook_core::model::BlobHash;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{FolderId, MessageId};
+use rustlook_core::model::BlobHash;
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::export::{MboxWriter, write_eml};
 use storage_sync::Storage;
 use tokio::io::AsyncWrite;

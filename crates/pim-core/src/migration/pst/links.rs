@@ -9,9 +9,9 @@
 //!   gruplar deftere yazılmadığından yeniden denemede tekrar okunur.
 
 use super::Run;
-use outlook_core::DomainResult;
-use outlook_core::ids::{CategoryId, ContactGroupId, ContactId, MessageId};
-use outlook_core::model::{ContactGroup, ContactGroupMember, ImportItemKind};
+use rustlook_core::DomainResult;
+use rustlook_core::ids::{CategoryId, ContactGroupId, ContactId, MessageId};
+use rustlook_core::model::{ContactGroup, ContactGroupMember, ImportItemKind};
 use parser_engine::pst::PstItem;
 use parser_engine::pst::convert::{self, PstDistList};
 
@@ -90,7 +90,7 @@ impl Run<'_> {
                     self.record(key, ImportItemKind::ContactGroup, Some(id.as_uuid())).await?;
                     self.report.groups += 1;
                 }
-                Err(outlook_core::DomainError::Validation(reason)) => {
+                Err(rustlook_core::DomainError::Validation(reason)) => {
                     self.warn(format!("{name}: dağıtım listesi aktarılamadı ({reason})"));
                     self.record(key, ImportItemKind::Skipped, None).await?;
                     self.report.skipped += 1;

@@ -8,8 +8,8 @@
 use super::{Applied, OpContext, WriteOutcome};
 use crate::db::codec::{get, to_i64};
 use crate::error::db_err;
-use outlook_core::model::{BlobHash, BlobRef};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{BlobHash, BlobRef};
+use rustlook_core::{DomainError, DomainResult};
 use sqlx::SqliteConnection;
 
 pub(super) async fn register(conn: &mut SqliteConnection, blob: &BlobRef, ctx: &OpContext) -> DomainResult<Applied> {

@@ -5,9 +5,9 @@ use crate::contentline::LineLimits;
 use crate::store;
 use crate::vcard::{self, ParsedContact};
 use base64::Engine as _;
-use outlook_core::ids::{AddressBookId, ContactId};
-use outlook_core::model::{BlobHash, ContactRecord};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AddressBookId, ContactId};
+use rustlook_core::model::{BlobHash, ContactRecord};
+use rustlook_core::{DomainError, DomainResult};
 use std::sync::Arc;
 use storage_sync::Storage;
 

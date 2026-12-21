@@ -1,9 +1,9 @@
 //! Senkronizasyon motorunun gördüğü POP3 portu. Üretim uygulaması
 //! [`super::client`], testler bellek içi sahte sunucu kullanır.
 
-use outlook_core::DomainResult;
-use outlook_core::model::BlobRef;
-use outlook_core::ports::MailSyncStore;
+use rustlook_core::DomainResult;
+use rustlook_core::model::BlobRef;
+use rustlook_core::ports::MailSyncStore;
 use std::sync::Arc;
 
 /// Sunucu yetenekleri (RFC 2449 `CAPA`).

@@ -1,4 +1,4 @@
-//! # outlook-core
+//! # rustlook-core
 //!
 //! Tüm alt sistemlerin paylaştığı çekirdek domain katmanı. Bu crate hiçbir G/Ç
 //! yapmaz; yalnızca tipleri, hata modelini, olay veri yolunun mesajlarını ve

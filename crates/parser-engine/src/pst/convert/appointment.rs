@@ -8,7 +8,7 @@ use super::super::PstItem;
 use super::super::props::{PSETID_APPOINTMENT, PSETID_COMMON, PSETID_MEETING, PropBag, decode_codepage};
 use super::super::recurrence::{self, PstRecurrence};
 use super::{plain_body, smtp_address};
-use outlook_core::model::{AttendeeRole, AttendeeStatus, EventVisibility, MyResponse, ShowAs};
+use rustlook_core::model::{AttendeeRole, AttendeeStatus, EventVisibility, MyResponse, ShowAs};
 
 /// Katılımcı.
 #[derive(Debug, Clone, PartialEq, Eq)]

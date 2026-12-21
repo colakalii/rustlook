@@ -3,7 +3,7 @@
 //! sonlandırıcı `CRLF.CRLF` eklenir. İleti hiçbir zaman bütün olarak
 //! belleğe alınmaz.
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 

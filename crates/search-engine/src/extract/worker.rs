@@ -6,10 +6,10 @@
 
 use super::{ExtractLimits, ExtractOutcome, detect, extract_text};
 use futures::StreamExt;
-use outlook_core::DomainResult;
-use outlook_core::ids::AttachmentId;
-use outlook_core::model::BlobHash;
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::ids::AttachmentId;
+use rustlook_core::model::BlobHash;
+use rustlook_core::ports::BoxedAsyncRead;
 use std::sync::Arc;
 
 /// Metni çıkarılacak ek.

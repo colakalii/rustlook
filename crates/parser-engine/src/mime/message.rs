@@ -11,7 +11,7 @@ use super::sink::{PartRole, PartSink, SinkPart};
 use super::stream::{MimeEvent, MimeTokenizer, PartInfo};
 use crate::tnef::{TnefAttachmentMeta, TnefBody, TnefDecoder, TnefEvent};
 use crate::{ParseLimits, ParseWarning};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 

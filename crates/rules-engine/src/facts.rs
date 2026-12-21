@@ -1,7 +1,7 @@
 //! Değerlendirilen e-postanın görünümü.
 
-use outlook_core::ids::{AccountId, MessageId};
-use outlook_core::model::{EmailAddress, Importance};
+use rustlook_core::ids::{AccountId, MessageId};
+use rustlook_core::model::{EmailAddress, Importance};
 
 /// Düz metin gövdenin durumu.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -1,9 +1,9 @@
 //! Senkronizasyon motorunun gördüğü Microsoft Graph portu. Üretim uygulaması
 //! [`super::client::GraphClient`]; testler `wiremock` sunucusuna karşı çalışır.
 
-use outlook_core::DomainResult;
-use outlook_core::model::{FlagChange, FolderRole, MessageFlags};
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::model::{FlagChange, FolderRole, MessageFlags};
+use rustlook_core::ports::BoxedAsyncRead;
 
 /// Delta sayfasının devamı.
 #[derive(Debug, Clone, PartialEq, Eq)]

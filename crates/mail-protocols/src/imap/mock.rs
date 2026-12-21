@@ -7,8 +7,8 @@ use super::session::{
     ChangeSet, FlagFetch, IdleOutcome, ImapCapabilities, ImapConnect, ImapSession, MessageSummary, QresyncParams,
     RemoteMailbox, Section, SelectedMailbox, StoreMode, flags_from_imap,
 };
-use outlook_core::model::{FolderRole, MessageFlags};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{FolderRole, MessageFlags};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 use std::sync::{Arc, Mutex};
@@ -410,7 +410,7 @@ impl ImapSession for MockSession {
         mailbox: &str,
         flags: &[&str],
         size: u64,
-        mut message: outlook_core::ports::BoxedAsyncRead,
+        mut message: rustlook_core::ports::BoxedAsyncRead,
     ) -> DomainResult<Option<u32>> {
         use tokio::io::AsyncReadExt;
         self.log(format!("APPEND {mailbox} ({}) {{{size}}}", flags.join(" ")));

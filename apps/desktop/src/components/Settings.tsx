@@ -550,7 +550,7 @@ function Signatures({ toast }: { toast: (t: string) => void }) {
     setDirty(true);
   };
   if (!list) return <section><h2>{tx("İmzalar")}</h2></section>;
-  const sendable = (accounts ?? []).filter((a) => !a.email_address.endsWith("@outlookrust.local"));
+  const sendable = (accounts ?? []).filter((a) => !/@(outlookrust|rustlook)\.local$/.test(a.email_address));
   return (
     <section className="signatures">
       <h2>{tx("İmzalar")}</h2>

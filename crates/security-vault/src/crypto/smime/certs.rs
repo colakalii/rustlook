@@ -4,7 +4,7 @@
 use super::oid;
 use super::verify_raw::{verify_signature, SignatureAlgorithm};
 use der::{Decode, Encode};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use x509_cert::Certificate;
 use x509_cert::ext::pkix::SubjectAltName;
 use x509_cert::ext::pkix::constraints::BasicConstraints;

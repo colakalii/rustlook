@@ -9,7 +9,7 @@ use crate::ical::{IcalTime, IcsEvent, IcsPerson};
 use crate::timezone::{local_to_utc, resolve_tzid, utc_ms_to_local};
 use chrono::{Duration, NaiveDateTime};
 use chrono_tz::Tz;
-use outlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, ShowAs};
+use rustlook_core::model::{AttendeeRole, AttendeeStatus, EventStatus, ShowAs};
 use parser_engine::pst::convert::PstAppointment;
 
 /// Randevunun saat dilimi ve dilim tahmini yapıldıysa uyarı.

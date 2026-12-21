@@ -16,7 +16,7 @@ pub use certs::{SmimeCertificate, Trust, build_chain};
 pub use envelope::{KeyTransport, decrypt, encrypt};
 pub use signed::{SignerReport, VerifiedSignedData, sign, verify};
 
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 use zeroize::Zeroizing;
 
 /// İmzalama/çözme kimliği: sertifika, PKCS#8 özel anahtar ve isteğe bağlı

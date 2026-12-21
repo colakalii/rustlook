@@ -4,9 +4,9 @@
 use super::codec::{get, get_bool, get_enum};
 use super::read_pool::ReadPool;
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, FolderId, MessageId};
-use outlook_core::model::{CursorKind, FolderSyncState, Pop3Seen, RemoteLocation, SyncFolder};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId, MessageId};
+use rustlook_core::model::{CursorKind, FolderSyncState, Pop3Seen, RemoteLocation, SyncFolder};
+use rustlook_core::{DomainError, DomainResult};
 
 fn opt_u32(value: Option<i64>, what: &'static str) -> DomainResult<Option<u32>> {
     value

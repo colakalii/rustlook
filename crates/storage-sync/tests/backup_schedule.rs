@@ -6,9 +6,9 @@
 mod common;
 
 use common::Harness;
-use outlook_core::model::{BackupRunStatus, BackupSchedule};
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::{BackupRunStatus, BackupSchedule};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use storage_sync::backup::schedule::{AUTO_PREFIX, BackupScheduler};
@@ -58,7 +58,7 @@ async fn scheduled_backups_rotate_and_failures_retry_hourly() {
     let Harness { dir: _dir, clock, keys, storage, .. } = Harness::new().await;
     let storage = Arc::new(storage);
     let secrets = Arc::new(MemorySecrets::default());
-    let scheduler = BackupScheduler::new(storage.clone(), keys, secrets.clone(), clock.clone(), "outlookrust").with_iterations(10_000);
+    let scheduler = BackupScheduler::new(storage.clone(), keys, secrets.clone(), clock.clone(), "rustlook").with_iterations(10_000);
     let out = tempfile::tempdir().unwrap();
 
     // Ayar yokken hiçbir şey olmaz; "şimdi yedekle" açık hata verir.
@@ -102,7 +102,7 @@ async fn scheduled_backups_rotate_and_failures_retry_hourly() {
 async fn turning_automatic_backup_off_needs_no_passphrase_or_folder() {
     let Harness { dir: _dir, clock, keys, storage, .. } = Harness::new().await;
     let storage = Arc::new(storage);
-    let scheduler = BackupScheduler::new(storage.clone(), keys, Arc::new(MemorySecrets::default()), clock, "outlookrust");
+    let scheduler = BackupScheduler::new(storage.clone(), keys, Arc::new(MemorySecrets::default()), clock, "rustlook");
 
     // Açık otomatik yedek parolasız kaydedilemez.
     let out = tempfile::tempdir().unwrap();

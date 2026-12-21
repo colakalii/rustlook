@@ -1,6 +1,6 @@
 //! Sorgu metnini belirteçlere ayırır.
 
-use outlook_core::DomainError;
+use rustlook_core::DomainError;
 
 /// Belirteç.
 #[derive(Debug, Clone, PartialEq, Eq)]

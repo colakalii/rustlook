@@ -3695,10 +3695,10 @@ dependencies = [
  "governor",
  "http",
  "oauth2",
- "outlook-core",
  "parser-engine",
  "quick-xml 0.42.0",
  "reqwest",
+ "rustlook-core",
  "rustls",
  "rustls-native-certs",
  "rustls-pki-types",
@@ -4458,25 +4458,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "outlook-core"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "bytes",
- "chrono",
- "chrono-tz",
- "futures",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
- "zeroize",
-]
-
-[[package]]
 name = "outlook-pst"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4607,9 +4588,9 @@ dependencies = [
  "icalendar",
  "mail-builder",
  "mail-parser",
- "outlook-core",
  "outlook-pst",
  "rrule",
+ "rustlook-core",
  "thiserror 2.0.21",
  "tokio",
  "tokio-util",
@@ -4832,9 +4813,9 @@ dependencies = [
  "encoding_rs",
  "futures",
  "mail-protocols",
- "outlook-core",
  "parser-engine",
  "rrule",
+ "rustlook-core",
  "sha2 0.11.3",
  "sqlx",
  "storage-sync",
@@ -5544,8 +5525,8 @@ name = "rules-engine"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "outlook-core",
  "regex",
+ "rustlook-core",
  "serde",
  "thiserror 2.0.21",
  "tracing",
@@ -5605,8 +5586,8 @@ dependencies = [
  "base64 0.22.1",
  "fs4",
  "minisign-verify",
- "outlook-core",
  "reqwest",
+ "rustlook-core",
  "search-engine",
  "security-vault",
  "serde",
@@ -5623,6 +5604,25 @@ dependencies = [
  "tracing-subscriber",
  "ui-bridge",
  "winreg",
+]
+
+[[package]]
+name = "rustlook-core"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "chrono",
+ "chrono-tz",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "zeroize",
 ]
 
 [[package]]
@@ -5779,9 +5779,9 @@ dependencies = [
  "encoding_rs",
  "futures",
  "hmac 0.13.0",
- "outlook-core",
  "pdf-extract",
  "quick-xml 0.42.0",
+ "rustlook-core",
  "sha2 0.11.3",
  "sqlx",
  "storage-sync",
@@ -5876,10 +5876,10 @@ dependencies = [
  "hex",
  "html5ever",
  "keyring-core",
- "outlook-core",
  "pgp",
  "rand 0.8.8",
  "regex",
+ "rustlook-core",
  "secrecy",
  "spki",
  "thiserror 2.0.21",
@@ -6562,10 +6562,10 @@ dependencies = [
  "hex",
  "hmac 0.13.0",
  "libsqlite3-sys",
- "outlook-core",
  "parser-engine",
  "pin-project-lite",
  "rules-engine",
+ "rustlook-core",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -7812,10 +7812,10 @@ dependencies = [
  "mail-builder",
  "mail-parser",
  "mail-protocols",
- "outlook-core",
  "parser-engine",
  "pim-core",
  "rules-engine",
+ "rustlook-core",
  "search-engine",
  "security-vault",
  "serde",

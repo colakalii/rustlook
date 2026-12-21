@@ -1,8 +1,8 @@
 use super::*;
 use crate::facts::BodyText;
 use crate::model::{Condition, ConditionField as F, MatchMode, Operator as O, Rule};
-use outlook_core::ids::{AccountId, CategoryId, FolderId};
-use outlook_core::model::Importance;
+use rustlook_core::ids::{AccountId, CategoryId, FolderId};
+use rustlook_core::model::Importance;
 
 fn facts() -> MailFacts {
     let mut facts = MailFacts::new(MessageId::new(), AccountId::new());

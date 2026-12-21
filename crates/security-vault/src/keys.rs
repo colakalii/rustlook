@@ -18,9 +18,9 @@
 //! kopyalar GC ile zamanla tekilleşir.
 
 use aws_lc_rs::hkdf::{HKDF_SHA256, KeyType, Salt};
-use outlook_core::ports::{BlobKey, KeyProvider};
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::{BlobKey, KeyProvider};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::{Mutex, RwLock};
@@ -29,6 +29,8 @@ use zeroize::Zeroizing;
 const CURRENT_NAME: &str = "blob-key/current";
 const DATABASE_KEY_NAME: &str = "db-key";
 const KEY_PREFIX: &str = "blob-key/";
+// Stable cryptographic constant from the project's former working name: changing it
+// would make every existing encrypted blob unreadable. Do not rename.
 const HKDF_SALT: &[u8] = b"outlookrust/blob-key/v1";
 const MASTER_LEN: usize = 32;
 

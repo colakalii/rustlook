@@ -618,7 +618,7 @@ export function App() {
           <div className="welcome-card">
             <h1>{tx("Bir sorun var")}</h1>
             <p>{startupError}</p>
-            <p className="muted">{tx("Ayrıntılar: %APPDATA%\\com.outlookrust.desktop\\logs\\rustlook.log")}</p>
+            <p className="muted">{tx("Ayrıntılar: %APPDATA%\\com.rustlook.desktop\\logs\\rustlook.log")}</p>
             <div className="welcome-actions"><button className="primary" onClick={reloadAccounts}>{tx("Yeniden dene")}</button></div>
           </div>
         </main>

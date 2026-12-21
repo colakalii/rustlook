@@ -14,12 +14,12 @@ use mail_protocols::net::tls::{TlsSettings, client_config};
 use mail_protocols::net::{Connector, Endpoint, NetConfig, Security};
 use mail_protocols::pop3::{Pop3Connect, Pop3Connector, Pop3Options, Pop3Retention, Pop3Synchronizer, Pop3Worker, Pop3WorkerSettings};
 use mail_protocols::smtp::{OutboxWorker, SmtpConnection, SmtpSender};
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{AccountKind, AuthKind, FolderRole, NewAccount, NewFolder};
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{AccountKind, AuthKind, FolderRole, NewAccount, NewFolder};
 use storage_sync::db::account_reads::FolderRecord;
-use outlook_core::ports::{Clock, MailSyncStore};
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::{Clock, MailSyncStore};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -810,7 +810,7 @@ impl AccountManager {
                 id,
                 kind: AccountKind::Pop3Smtp,
                 display_name: "Yerel Klasörler".into(),
-                email_address: "yerel@outlookrust.local".into(),
+                email_address: "local@rustlook.local".into(),
                 auth_kind: AuthKind::Password,
                 credential_ref: format!("local:{id}"),
                 config: serde_json::to_value(&settings).map_err(|e| DomainError::Validation(e.to_string()))?,

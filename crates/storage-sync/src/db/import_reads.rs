@@ -3,9 +3,9 @@
 use super::codec::{get, get_enum};
 use super::read_pool::ReadPool;
 use crate::error::db_err;
-use outlook_core::ids::{AccountId, ImportRunId};
-use outlook_core::model::ImportRun;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, ImportRunId};
+use rustlook_core::model::ImportRun;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashSet;
 
 fn count(value: i64, what: &'static str) -> DomainResult<u64> {

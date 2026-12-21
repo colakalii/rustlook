@@ -5,7 +5,7 @@
 //! çıkarır; HTML yoksa RTF denetim sözcüklerini atıp düz metin üretir.
 
 use crate::tnef::rtf;
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 
 /// Açılmış RTF'den çıkarılan gövde.
 #[derive(Debug, Clone, PartialEq, Eq)]

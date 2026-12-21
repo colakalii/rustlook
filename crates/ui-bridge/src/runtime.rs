@@ -26,9 +26,9 @@ use crate::app::rule_effects::{Notification, Notifier, RuleEffects};
 use crate::bridge::contract::UiEvent;
 use crate::bridge::shortcuts::ShortcutEngine;
 use crate::bridge::state::StateStore;
-use outlook_core::ports::{Clock, KeyProvider};
-use outlook_core::secret::SecretStore;
-use outlook_core::{DomainResult, SystemEvent};
+use rustlook_core::ports::{Clock, KeyProvider};
+use rustlook_core::secret::SecretStore;
+use rustlook_core::{DomainResult, SystemEvent};
 use pim_core::calendar::{CalendarConfig, CalendarService};
 use pim_core::groups::ContactGroupService;
 use pim_core::itip::ItipService;
@@ -48,6 +48,8 @@ const UI_EVENT_CAPACITY: usize = 1024;
 /// Kural yan etkisi kuyruğu.
 const EFFECT_QUEUE: usize = 256;
 /// Yedek parolasının kasa servis adı.
+/// Keyring service name. Kept from the project's former working name because existing
+/// installs store their database key and passwords under it; do not rename.
 pub const SECRET_SERVICE: &str = "outlookrust";
 
 /// Kabuğun sağladığı bağımlılıklar.

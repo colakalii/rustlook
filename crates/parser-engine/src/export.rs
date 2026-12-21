@@ -6,7 +6,7 @@
 //! S/MIME imzaları bozulmasın.
 
 use chrono::DateTime;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 
 /// Tek satırın en fazla uzunluğu; daha uzun satırlar parça parça kopyalanır.

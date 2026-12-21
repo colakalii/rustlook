@@ -7,7 +7,7 @@
 //! başlıklarını önüne ekler.
 
 use base64::Engine as _;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 
 fn invalid(message: impl Into<String>) -> DomainError {
     DomainError::Validation(message.into())

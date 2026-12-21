@@ -11,9 +11,9 @@ use crate::timezone::local_to_utc;
 use async_trait::async_trait;
 use chrono::{Datelike, Duration, NaiveTime, TimeZone};
 use chrono_tz::Tz;
-use outlook_core::ids::{AccountId, CalendarId};
-use outlook_core::model::ShowAs;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, CalendarId};
+use rustlook_core::model::ShowAs;
+use rustlook_core::{DomainError, DomainResult};
 use std::collections::HashMap;
 use storage_sync::Storage;
 

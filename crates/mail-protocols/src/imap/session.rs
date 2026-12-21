@@ -4,8 +4,8 @@
 //! içi sahte sunucu uygular. Motor protokol ayrıntısı (etiketler, literal'ler,
 //! yanıt kodları) görmez.
 
-use outlook_core::DomainResult;
-use outlook_core::model::{FolderRole, MessageFlags};
+use rustlook_core::DomainResult;
+use rustlook_core::model::{FolderRole, MessageFlags};
 use std::ops::RangeInclusive;
 use std::time::Duration;
 use tokio::sync::Notify;
@@ -186,7 +186,7 @@ pub trait ImapSession: Send {
         mailbox: &str,
         flags: &[&str],
         size: u64,
-        message: outlook_core::ports::BoxedAsyncRead,
+        message: rustlook_core::ports::BoxedAsyncRead,
     ) -> DomainResult<Option<u32>>;
 
     /// Seçili kutuda IDLE. `timeout`, `wake` veya `cancel` ile biter.

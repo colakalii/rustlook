@@ -9,8 +9,8 @@ use super::{AccountManager, PoisonError, connector, credential_key};
 use mail_protocols::auth::{AccessTokenSource, LoopbackRedirect, OAuthFlow, OAuthProvider, OAuthTokenManager};
 use mail_protocols::meetings::{self, MeetingCreated, MeetingProvider, MeetingRequest};
 use mail_protocols::net::http_client;
-use outlook_core::secret::Secret;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::Secret;
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 

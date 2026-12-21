@@ -2,9 +2,9 @@
 
 use super::{Applied, OpContext, WriteOutcome};
 use crate::error::{db_err, json_err};
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{FolderRole, NewAccount, NewFolder};
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{FolderRole, NewAccount, NewFolder};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::{Row, SqliteConnection};
 
 pub(super) async fn upsert_account(conn: &mut SqliteConnection, account: &NewAccount, ctx: &OpContext) -> DomainResult<Applied> {

@@ -1,8 +1,8 @@
 //! Kural düzenleme ekranının veri biçimi ve kayıt işlemleri.
 
-use outlook_core::ids::{AccountId, FolderId, RuleId};
-use outlook_core::model::EmailAddress;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId, RuleId};
+use rustlook_core::model::EmailAddress;
+use rustlook_core::{DomainError, DomainResult};
 use rules_engine::{Condition, ConditionField, Direction, MatchMode, Operator, Rule, RuleAction, RuleRunner, RuleStore};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;

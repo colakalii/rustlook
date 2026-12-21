@@ -6,7 +6,7 @@
 //! Üretimde sink, şifreli blob deposuna akıtan bir bağdaştırıcıdır
 //! (`mail-protocols::ingest::BlobSink`); testlerde [`MemorySink`].
 
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 use tokio::io::AsyncWrite;
 
 /// Parçanın iletideki rolü.

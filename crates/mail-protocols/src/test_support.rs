@@ -2,10 +2,10 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, unreachable_pub)]
 
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::AccountId;
-use outlook_core::model::{AccountKind, AuthKind, NewAccount};
-use outlook_core::ports::{BlobKey, ManualClock, MailSyncStore, StaticKeyProvider};
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::{AccountKind, AuthKind, NewAccount};
+use rustlook_core::ports::{BlobKey, ManualClock, MailSyncStore, StaticKeyProvider};
 use std::sync::Arc;
 use storage_sync::Storage;
 use tempfile::TempDir;
@@ -105,7 +105,7 @@ pub fn test_pki() -> TestPki {
     let ca_key = KeyPair::generate().unwrap();
     let mut ca_params = CertificateParams::new(Vec::<String>::new()).unwrap();
     ca_params.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);
-    ca_params.distinguished_name.push(rcgen::DnType::CommonName, "outlookrust test CA");
+    ca_params.distinguished_name.push(rcgen::DnType::CommonName, "Rustlook test CA");
     let ca_cert = ca_params.self_signed(&ca_key).unwrap();
     let issuer = rcgen::Issuer::new(ca_params, ca_key);
 

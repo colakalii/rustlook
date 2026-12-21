@@ -4,7 +4,7 @@
 //! Veritabanı tarafı [`crate::db::ops`] içindedir; buradaki her şey G/Ç
 //! yapmaz ve doğrudan birim testlenir.
 
-use outlook_core::ids::MessageId;
+use rustlook_core::ids::MessageId;
 
 /// İlk yeniden denemeden önceki taban bekleme.
 pub const BACKOFF_BASE_MS: i64 = 2_000;
@@ -48,7 +48,7 @@ pub fn move_coalesce_key(message_id: MessageId) -> String {
     format!("move:{message_id}")
 }
 
-pub use outlook_core::model::{MovePayload, MoveRollback, SetFlagsPayload, SetFlagsRollback};
+pub use rustlook_core::model::{MovePayload, MoveRollback, SetFlagsPayload, SetFlagsRollback};
 
 #[cfg(test)]
 mod tests {

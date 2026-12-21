@@ -31,8 +31,8 @@ use crate::compile::{CompiledRule, RuleSet};
 use crate::facts::MailFacts;
 use crate::matcher::{Truth, evaluate_all};
 use crate::model::{Direction, RuleAction, RuleActionKind};
-use outlook_core::ids::{MessageId, RuleId};
-use outlook_core::model::EmailAddress;
+use rustlook_core::ids::{MessageId, RuleId};
+use rustlook_core::model::EmailAddress;
 
 /// Kuralın ürettiği iletilere (iletme, otomatik yanıt) eklenmesi gereken başlık.
 pub const RULE_MARKER_HEADER: &str = "X-OutlookRS-Rule";
@@ -241,10 +241,10 @@ struct PlanState<'a> {
     ctx: &'a PlanContext<'a>,
     plan: ActionPlan,
     location_decided: bool,
-    move_target: Option<outlook_core::ids::FolderId>,
+    move_target: Option<rustlook_core::ids::FolderId>,
     singles: Vec<RuleActionKind>,
-    copies: Vec<outlook_core::ids::FolderId>,
-    categories: Vec<outlook_core::ids::CategoryId>,
+    copies: Vec<rustlook_core::ids::FolderId>,
+    categories: Vec<rustlook_core::ids::CategoryId>,
     forwarded: Vec<String>,
     replied: Vec<RuleId>,
 }

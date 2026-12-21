@@ -1,6 +1,6 @@
 //! tantivy ve görev hatalarının domain hatasına çevrilmesi.
 
-use outlook_core::DomainError;
+use rustlook_core::DomainError;
 
 /// tantivy hatası → [`DomainError::Storage`].
 pub(crate) fn tantivy(context: &'static str, error: &tantivy::TantivyError) -> DomainError {

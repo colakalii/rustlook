@@ -9,11 +9,11 @@
 
 use super::codec::{get, get_bool, get_enum, get_flags, get_from};
 use crate::error::db_err;
-use outlook_core::config::StorageConfig;
-use outlook_core::secret::Secret;
-use outlook_core::ids::{AccountId, CommandId, FolderId, MessageId, ThreadId};
-use outlook_core::model::{CommandState, FolderRole, MessageSummary};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::config::StorageConfig;
+use rustlook_core::secret::Secret;
+use rustlook_core::ids::{AccountId, CommandId, FolderId, MessageId, ThreadId};
+use rustlook_core::model::{CommandState, FolderRole, MessageSummary};
+use rustlook_core::{DomainError, DomainResult};
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
 use sqlx::sqlite::{SqlitePoolOptions, SqliteRow};

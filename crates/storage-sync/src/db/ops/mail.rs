@@ -8,11 +8,11 @@ use crate::error::{db_err, json_err};
 use crate::queue::{
     MovePayload, MoveRollback, SetFlagsPayload, SetFlagsRollback, flags_coalesce_key, move_coalesce_key,
 };
-use outlook_core::ids::{AccountId, AttachmentId, FolderId, MessageId, ThreadId};
-use outlook_core::model::{
+use rustlook_core::ids::{AccountId, AttachmentId, FolderId, MessageId, ThreadId};
+use rustlook_core::model::{
     BodyState, FlagChange, MessageFlags, NewCommand, NewMessage, OpKind, RecipientKind, TargetKind,
 };
-use outlook_core::{DomainError, DomainResult, SystemEvent};
+use rustlook_core::{DomainError, DomainResult, SystemEvent};
 use sqlx::SqliteConnection;
 use std::collections::BTreeSet;
 
@@ -569,8 +569,8 @@ pub(super) async fn repair_body(
     conn: &mut SqliteConnection,
     id: MessageId,
     snippet: &str,
-    body_text_blob: Option<outlook_core::model::BlobHash>,
-    body_html_blob: Option<outlook_core::model::BlobHash>,
+    body_text_blob: Option<rustlook_core::model::BlobHash>,
+    body_html_blob: Option<rustlook_core::model::BlobHash>,
     ctx: &OpContext,
 ) -> DomainResult<Applied> {
     let folder: Option<uuid::Uuid> = sqlx::query_scalar(

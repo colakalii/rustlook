@@ -5,7 +5,7 @@ use super::oid;
 use aws_lc_rs::rand::SystemRandom;
 use aws_lc_rs::signature::{self, EcdsaKeyPair, KeyPair, RsaKeyPair, UnparsedPublicKey, VerificationAlgorithm};
 use der::asn1::ObjectIdentifier;
-use outlook_core::DomainResult;
+use rustlook_core::DomainResult;
 
 /// Özet algoritması.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -3,8 +3,8 @@
 use super::codec::get;
 use super::read_pool::ReadPool;
 use crate::error::db_err;
-use outlook_core::model::BackupSchedule;
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::model::BackupSchedule;
+use rustlook_core::{DomainError, DomainResult};
 
 impl ReadPool {
     /// Zamanlanmış yedek ayarı (hiç kaydedilmediyse `None`).

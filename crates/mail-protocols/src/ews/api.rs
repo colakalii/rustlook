@@ -1,8 +1,8 @@
 //! Senkronizasyon motorunun gördüğü EWS portu.
 
-use outlook_core::DomainResult;
-use outlook_core::model::{FlagChange, FolderRole, MessageFlags};
-use outlook_core::ports::BoxedAsyncRead;
+use rustlook_core::DomainResult;
+use rustlook_core::model::{FlagChange, FolderRole, MessageFlags};
+use rustlook_core::ports::BoxedAsyncRead;
 use tokio::io::AsyncWrite;
 
 /// Sunucudaki klasör.

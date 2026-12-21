@@ -32,13 +32,13 @@ use crate::notes::NoteService;
 use crate::tasks::TaskService;
 use chrono_tz::Tz;
 use mail_protocols::ingest::{RemoteMeta, ingest_full};
-use outlook_core::ids::{AccountId, AddressBookId, CalendarId, CategoryId, ContactId, FolderId, ImportRunId, MessageId, NoteId, TaskId, TaskListId};
-use outlook_core::model::{
+use rustlook_core::ids::{AccountId, AddressBookId, CalendarId, CategoryId, ContactId, FolderId, ImportRunId, MessageId, NoteId, TaskId, TaskListId};
+use rustlook_core::model::{
     FolderRole, ImportItemKind, ImportRun, ImportRunState, ImportSourceKind, ImportedItem, NewAddressBook, NewCalendar,
     NewFolder, NewMessage, NewTaskList, NoteFormat, NoteRecord, TaskRecord,
 };
-use outlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::ParseLimits;
 use parser_engine::pst::convert::{self, PstDistList, PstKind};
 use parser_engine::pst::{PstEvent, PstFolderInfo, PstItem, PstReadOptions, PstStoreInfo, PstSummary, read_pst};
@@ -608,7 +608,7 @@ impl<'a> Run<'a> {
         for warning in report.warnings {
             self.warn(warning);
         }
-        let target = report.event_ids.first().map(outlook_core::ids::EventId::as_uuid);
+        let target = report.event_ids.first().map(rustlook_core::ids::EventId::as_uuid);
         self.record(key.to_owned(), ImportItemKind::Event, target).await?;
         self.report.events += 1;
         Ok(())

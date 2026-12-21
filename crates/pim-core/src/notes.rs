@@ -4,9 +4,9 @@
 //! `security-vault` temizleyicisinden geçirir (e-posta gövdeleriyle aynı
 //! kurallar). Arama dizini HTML'i düz metne çevirerek dizinler.
 
-use outlook_core::ids::{AccountId, NoteId};
-use outlook_core::model::{NoteFormat, NoteRecord};
-use outlook_core::DomainResult;
+use rustlook_core::ids::{AccountId, NoteId};
+use rustlook_core::model::{NoteFormat, NoteRecord};
+use rustlook_core::DomainResult;
 use std::sync::Arc;
 use storage_sync::Storage;
 

@@ -23,12 +23,12 @@ mod sent;
 mod thread;
 
 use crate::blob::BlobStore;
-use outlook_core::ids::{AccountId, AttachmentId, CommandId, FolderId, MessageId, SyncRunId};
-use outlook_core::model::{
+use rustlook_core::ids::{AccountId, AttachmentId, CommandId, FolderId, MessageId, SyncRunId};
+use rustlook_core::model::{
     BlobHash, BlobRef, CommandResult, CommandState, CursorKind, FlagChange, FolderSyncState, LeasedCommand,
     NewAccount, NewCommand, NewFolder, NewMessage, OpKind, RemoteFlagUpdate, RemoteItemUpdate,
 };
-use outlook_core::{DomainResult, SystemEvent};
+use rustlook_core::{DomainResult, SystemEvent};
 pub use search::{SearchIndexMark, TextExtraction};
 use sqlx::SqliteConnection;
 use std::sync::Arc;
@@ -102,7 +102,7 @@ pub enum WriteOp {
         messages: Vec<(String, NewMessage)>,
     },
     /// İçe aktarma çalıştırmasını başlat veya sürdür.
-    StartImport(Box<outlook_core::model::ImportRun>),
+    StartImport(Box<rustlook_core::model::ImportRun>),
     /// İçe aktarılan e-postaları ekle ve anahtarlarını aynı işlemde deftere yaz.
     IngestImported {
         /// Hesap.
@@ -110,32 +110,32 @@ pub enum WriteOp {
         /// Hedef (yerel) klasör.
         folder_id: FolderId,
         /// Çalıştırma.
-        run_id: outlook_core::ids::ImportRunId,
+        run_id: rustlook_core::ids::ImportRunId,
         /// `(kaynak anahtarı, e-posta)` çiftleri.
         messages: Vec<(String, NewMessage)>,
     },
     /// İçe aktarılan PIM öğelerini veya atlananları deftere yaz.
     RecordImported {
         /// Çalıştırma.
-        run_id: outlook_core::ids::ImportRunId,
+        run_id: rustlook_core::ids::ImportRunId,
         /// Öğeler.
-        items: Vec<outlook_core::model::ImportedItem>,
+        items: Vec<rustlook_core::model::ImportedItem>,
     },
     /// İçe aktarma çalıştırmasını bitir.
     FinishImport {
         /// Çalıştırma.
-        run_id: outlook_core::ids::ImportRunId,
+        run_id: rustlook_core::ids::ImportRunId,
         /// Son durum.
-        state: outlook_core::model::ImportRunState,
+        state: rustlook_core::model::ImportRunState,
         /// Bu denemedeki uyarı sayısı.
         warnings: u64,
         /// Hata.
         error: Option<String>,
     },
     /// Kişi grubunu kaydet; yeni `revision` döner.
-    SaveContactGroup(Box<outlook_core::model::ContactGroup>),
+    SaveContactGroup(Box<rustlook_core::model::ContactGroup>),
     /// Kişi grubunu sil.
-    DeleteContactGroup(outlook_core::ids::ContactGroupId),
+    DeleteContactGroup(rustlook_core::ids::ContactGroupId),
     /// Adı verilen kategorileri bul veya oluştur (`(ad, renk)`); kimlikler döner.
     EnsureCategories {
         /// Hesap.
@@ -148,14 +148,14 @@ pub enum WriteOp {
         /// İletiler.
         message_ids: Vec<MessageId>,
         /// Kategoriler.
-        category_ids: Vec<outlook_core::ids::CategoryId>,
+        category_ids: Vec<rustlook_core::ids::CategoryId>,
     },
     /// Zamanlanmış yedek ayarını yaz.
-    SaveBackupSchedule(Box<outlook_core::model::BackupSchedule>),
+    SaveBackupSchedule(Box<rustlook_core::model::BackupSchedule>),
     /// Zamanlanmış yedeğin sonucunu yaz.
     RecordBackupRun {
         /// Sonuç.
-        status: outlook_core::model::BackupRunStatus,
+        status: rustlook_core::model::BackupRunStatus,
         /// Yazılan dosya.
         file: Option<String>,
         /// Hata.
@@ -235,53 +235,53 @@ pub enum WriteOp {
     /// Kuralı ekle/güncelle (güncellemede sürüm artar).
     SaveRule(Box<rules_engine::Rule>),
     /// Kuralı sil.
-    DeleteRule(outlook_core::ids::RuleId),
+    DeleteRule(rustlook_core::ids::RuleId),
     /// Takvim ekle veya güncelle.
-    UpsertCalendar(outlook_core::model::NewCalendar),
+    UpsertCalendar(rustlook_core::model::NewCalendar),
     /// Etkinliği (tekil, seri ana kaydı veya istisna) kaydet; yeni `revision` döner.
-    SaveEvent(Box<outlook_core::model::EventRecord>),
+    SaveEvent(Box<rustlook_core::model::EventRecord>),
     /// Etkinliği sil (istisnaları ve oluşumlarıyla).
-    DeleteEvent(outlook_core::ids::EventId),
+    DeleteEvent(rustlook_core::ids::EventId),
     /// Serinin oluşum önbelleğini baştan yaz.
     ReplaceEventInstances {
         /// Seri ana kaydı (veya tekil etkinlik).
-        master: outlook_core::ids::EventId,
+        master: rustlook_core::ids::EventId,
         /// Oluşumlar (ana kayıt veya istisnalarına ait).
-        instances: Vec<outlook_core::model::EventInstance>,
+        instances: Vec<rustlook_core::model::EventInstance>,
     },
     /// Adres defteri ekle veya güncelle.
-    UpsertAddressBook(outlook_core::model::NewAddressBook),
+    UpsertAddressBook(rustlook_core::model::NewAddressBook),
     /// Kişiyi kaydet; yeni `revision` döner.
-    SaveContact(Box<outlook_core::model::ContactRecord>),
+    SaveContact(Box<rustlook_core::model::ContactRecord>),
     /// Kişiyi sil.
-    DeleteContact(outlook_core::ids::ContactId),
+    DeleteContact(rustlook_core::ids::ContactId),
     /// Görev listesi ekle veya güncelle.
-    UpsertTaskList(outlook_core::model::NewTaskList),
+    UpsertTaskList(rustlook_core::model::NewTaskList),
     /// Görevi kaydet; yeni `revision` döner.
-    SaveTask(Box<outlook_core::model::TaskRecord>),
+    SaveTask(Box<rustlook_core::model::TaskRecord>),
     /// Görevi (alt görevleriyle) sil.
-    DeleteTask(outlook_core::ids::TaskId),
+    DeleteTask(rustlook_core::ids::TaskId),
     /// Notu kaydet; yeni `revision` döner.
-    SaveNote(Box<outlook_core::model::NoteRecord>),
+    SaveNote(Box<rustlook_core::model::NoteRecord>),
     /// Notu sil.
-    DeleteNote(outlook_core::ids::NoteId),
+    DeleteNote(rustlook_core::ids::NoteId),
     /// Öğenin hatırlatıcılarını verilen kümeyle değiştir.
     ReplaceReminders {
         /// Etkinlik veya görev.
-        target: outlook_core::model::ReminderTarget,
+        target: rustlook_core::model::ReminderTarget,
         /// Yeni hatırlatıcılar.
-        reminders: Vec<outlook_core::model::ReminderRecord>,
+        reminders: Vec<rustlook_core::model::ReminderRecord>,
     },
     /// Hatırlatıcının zamanlamasını güncelle.
     UpdateReminder {
         /// Hatırlatıcı.
-        id: outlook_core::ids::ReminderId,
+        id: rustlook_core::ids::ReminderId,
         /// Sıradaki çalma.
         next_fire_at: Option<i64>,
         /// Erteleme bitişi.
         snoozed_until: Option<i64>,
         /// Durum.
-        state: outlook_core::model::ReminderState,
+        state: rustlook_core::model::ReminderState,
     },
     /// Genel komut ekle (birleştirme anahtarı varsa bekleyenle birleştirir).
     EnqueueCommand(NewCommand),

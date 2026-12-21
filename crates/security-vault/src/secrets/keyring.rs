@@ -4,8 +4,8 @@
 //! işlem `spawn_blocking` içinde yapılır; Tokio işçileri hiç beklemez.
 
 use keyring_core::{CredentialStore, Entry, Error as KeyringError};
-use outlook_core::secret::{Secret, SecretKey, SecretStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::secret::{Secret, SecretKey, SecretStore};
+use rustlook_core::{DomainError, DomainResult};
 use std::fmt;
 use std::sync::Arc;
 use zeroize::Zeroizing;
@@ -147,7 +147,7 @@ mod tests {
     async fn missing_entry_is_none_and_delete_is_false() -> DomainResult<()> {
         let mock = keyring_core::mock::Store::new().map_err(keyring_err("mock"))?;
         let store = KeyringSecretStore::with_store(mock);
-        let key = SecretKey::new("outlookrust-test", "missing")?;
+        let key = SecretKey::new("rustlook-test", "missing")?;
         assert!(store.get(&key).await?.is_none());
         assert!(!store.delete(&key).await?);
         Ok(())

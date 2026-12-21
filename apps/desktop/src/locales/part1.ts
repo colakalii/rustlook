@@ -117,7 +117,7 @@ export const PART1: Record<string, [string, string, string]> = {
   "Görevler: takip için bayraklanmış iletiler": ["Tasks: messages flagged for follow-up", "Aufgaben: zur Nachverfolgung gekennzeichnete Nachrichten", "Tareas: mensajes marcados para seguimiento"],
   "Görevler": ["Tasks", "Aufgaben", "Tareas"],
   "Bir sorun var": ["Something went wrong", "Ein Problem ist aufgetreten", "Hay un problema"],
-  "Ayrıntılar: %APPDATA%\\com.outlookrust.desktop\\logs\\rustlook.log": ["Details: %APPDATA%\\com.outlookrust.desktop\\logs\\rustlook.log", "Details: %APPDATA%\\com.outlookrust.desktop\\logs\\rustlook.log", "Detalles: %APPDATA%\\com.outlookrust.desktop\\logs\\rustlook.log"],
+  "Ayrıntılar: %APPDATA%\\com.rustlook.desktop\\logs\\rustlook.log": ["Details: %APPDATA%\\com.rustlook.desktop\\logs\\rustlook.log", "Details: %APPDATA%\\com.rustlook.desktop\\logs\\rustlook.log", "Detalles: %APPDATA%\\com.rustlook.desktop\\logs\\rustlook.log"],
   "Yeniden dene": ["Try again", "Erneut versuchen", "Reintentar"],
   "Geri (Esc)": ["Back (Esc)", "Zurück (Esc)", "Atrás (Esc)"],
   "Geri": ["Back", "Zurück", "Atrás"],

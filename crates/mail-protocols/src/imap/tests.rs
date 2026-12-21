@@ -8,8 +8,8 @@ use super::session::{ImapCapabilities, ImapSession};
 use super::sync::{ImapSynchronizer, SyncOptions};
 use super::worker::{ImapWorker, WorkerSettings, WorkerStatus};
 use crate::test_support::{Harness, sample_message, sample_message_with_body};
-use outlook_core::DomainError;
-use outlook_core::model::{FlagChange, FolderRole, MessageFlags, SyncFolder};
+use rustlook_core::DomainError;
+use rustlook_core::model::{FlagChange, FolderRole, MessageFlags, SyncFolder};
 use std::sync::Arc;
 use std::time::Duration;
 use tokio_util::sync::CancellationToken;
@@ -165,7 +165,7 @@ async fn large_messages_are_header_only_and_window_limits_first_sync() {
     assert_eq!((report.ingested, report.backfill_remaining), (0, 0));
 }
 
-async fn worker_fixture(caps: ImapCapabilities) -> (Harness, Mock, CancellationToken, tokio::task::JoinHandle<outlook_core::DomainResult<()>>, Arc<tokio::sync::Notify>) {
+async fn worker_fixture(caps: ImapCapabilities) -> (Harness, Mock, CancellationToken, tokio::task::JoinHandle<rustlook_core::DomainResult<()>>, Arc<tokio::sync::Notify>) {
     let h = Harness::new().await;
     let mock = Mock::new(caps);
     let sync = synchronizer(&h, SyncOptions::default());
@@ -299,7 +299,7 @@ async fn worker_reconnects_with_backoff_after_network_errors() {
 #[tokio::test]
 async fn append_command_streams_sent_copy_and_links_uid() {
     use super::commands::{IMAP_OPS, execute};
-    use outlook_core::model::{AppendPayload, NewCommand, NewMessage, OpKind, TargetKind};
+    use rustlook_core::model::{AppendPayload, NewCommand, NewMessage, OpKind, TargetKind};
     use std::collections::HashMap;
 
     let h = Harness::new().await;

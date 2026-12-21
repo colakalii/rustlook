@@ -1,7 +1,7 @@
 //! POP3 tel biçimi (RFC 1939, RFC 2449): durum satırları, kısa çok satırlı
 //! yanıtlar ve iletilerin akış halinde nokta-çözülmesi (dot-unstuffing).
 
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::{DomainError, DomainResult};
 use std::time::Duration;
 use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 

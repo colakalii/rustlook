@@ -4,7 +4,7 @@ use crate::compile::{CompiledCondition, Matcher};
 use crate::facts::{BodyText, MailFacts};
 use crate::model::{ConditionField, MatchMode};
 use crate::text::fold;
-use outlook_core::model::EmailAddress;
+use rustlook_core::model::EmailAddress;
 
 /// Koşul veya kural sonucu.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

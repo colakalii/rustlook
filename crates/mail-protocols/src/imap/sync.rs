@@ -15,10 +15,10 @@
 use super::session::{ImapSession, QresyncParams, Section};
 use super::uidset;
 use crate::ingest::{RemoteMeta, ingest_full, ingest_headers};
-use outlook_core::ids::{AccountId, FolderId};
-use outlook_core::model::{FolderRole, FolderSyncState, NewFolder, NewMessage, RemoteFlagUpdate, SyncFolder};
-use outlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
-use outlook_core::{DomainError, DomainResult};
+use rustlook_core::ids::{AccountId, FolderId};
+use rustlook_core::model::{FolderRole, FolderSyncState, NewFolder, NewMessage, RemoteFlagUpdate, SyncFolder};
+use rustlook_core::ports::{BoxedAsyncRead, Clock, MailSyncStore};
+use rustlook_core::{DomainError, DomainResult};
 use parser_engine::ParseLimits;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;

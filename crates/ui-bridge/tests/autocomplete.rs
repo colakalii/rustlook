@@ -2,11 +2,11 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
-use outlook_core::SystemEvent;
-use outlook_core::config::StorageConfig;
-use outlook_core::ids::AccountId;
-use outlook_core::model::{AccountKind, AuthKind, NewAccount};
-use outlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
+use rustlook_core::SystemEvent;
+use rustlook_core::config::StorageConfig;
+use rustlook_core::ids::AccountId;
+use rustlook_core::model::{AccountKind, AuthKind, NewAccount};
+use rustlook_core::ports::{BlobKey, ManualClock, StaticKeyProvider};
 use std::sync::Arc;
 use storage_sync::Storage;
 use tokio::sync::broadcast;
