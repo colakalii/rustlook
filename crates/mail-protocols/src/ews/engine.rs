@@ -1,0 +1,58 @@
+//! EWS motorunu ortak bulut işçisine ([`crate::cloud::CloudWorker`]) bağlar.
+
+use super::api::EwsApi;
+use super::sync::EwsSynchronizer;
+use crate::cloud::{DeltaEngine, ItemCommands};
+use outlook_core::DomainResult;
+use outlook_core::model::{FlagChange, SyncFolder};
+use outlook_core::ports::BoxedAsyncRead;
+use std::sync::Arc;
+use tokio_util::sync::CancellationToken;
+
+/// EWS hesabının senkronizasyon motoru + öğe komutları.
+pub struct EwsEngine {
+    api: Arc<dyn EwsApi>,
+    sync: EwsSynchronizer,
+}
+
+impl std::fmt::Debug for EwsEngine {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("EwsEngine").field("sync", &self.sync).finish_non_exhaustive()
+    }
+}
+
+impl EwsEngine {
+    /// Yeni motor.
+    #[must_use]
+    pub fn new(api: Arc<dyn EwsApi>, sync: EwsSynchronizer) -> Self {
+        Self { api, sync }
+    }
+}
+
+#[async_trait::async_trait]
+impl DeltaEngine for EwsEngine {
+    async fn sync_tree(&self) -> DomainResult<Vec<SyncFolder>> {
+        self.sync.sync_folder_tree(self.api.as_ref()).await
+    }
+
+    async fn sync_folder(&self, folder: &SyncFolder, cancel: &CancellationToken) -> DomainResult<()> {
+        let report = self.sync.sync_folder(self.api.as_ref(), folder, cancel).await?;
+        tracing::debug!(folder = %folder.id, ?report, "EWS klasörü senkronize edildi");
+        Ok(())
+    }
+}
+
+#[async_trait::async_trait]
+impl ItemCommands for EwsEngine {
+    async fn set_flags(&self, item_id: &str, change: &FlagChange) -> DomainResult<()> {
+        self.api.update_flags(item_id, change).await
+    }
+
+    async fn move_item(&self, item_id: &str, destination_folder_id: &str) -> DomainResult<String> {
+        self.api.move_item(item_id, destination_folder_id).await
+    }
+
+    async fn send(&self, message: BoxedAsyncRead, size: u64) -> DomainResult<()> {
+        self.api.send_mime(message, size).await
+    }
+}

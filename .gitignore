@@ -1,0 +1,10 @@
+/target
+**/target/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+apps/desktop/dist/
+apps/desktop/dist-demo/
+*.key
+.env

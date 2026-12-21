@@ -1,0 +1,24 @@
+[package]
+name = "rules-engine"
+description = "Gelen/giden posta için deterministik kural değerlendirme ve eylem planı üretimi."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+outlook-core.workspace = true
+regex.workspace = true
+uuid.workspace = true
+serde.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tokio.workspace = true

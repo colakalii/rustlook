@@ -1,0 +1,175 @@
+# =============================================================================
+# Outlook-RS — kök workspace manifestosu
+# Sürümler crates.io'dan 2026-12-14 tarihinde doğrulandı.
+# =============================================================================
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/outlook-core",
+    "crates/mail-protocols",
+    "crates/parser-engine",
+    "crates/storage-sync",
+    "crates/search-engine",
+    "crates/rules-engine",
+    "crates/security-vault",
+    "crates/pim-core",
+    "crates/ui-bridge",
+    # Faz 8: "apps/desktop/src-tauri" (Tauri v2 kabuğu, ui-bridge'e bağlanır)
+]
+# Tauri kabuğu ayrı derlenir (webkit2gtk/WebView2 gerektirir).
+exclude = ["apps/desktop/src-tauri"]
+
+[workspace.package]
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.98"            # mail-parser 1.x alt sınırı
+license      = "MIT OR Apache-2.0"
+publish      = false
+
+# -----------------------------------------------------------------------------
+# Kalite kapıları: Mühendislik Kuralı 1 ve 5 derleyici/clippy seviyesinde.
+# Testlerde unwrap/expect/panic serbest (bkz. clippy.toml).
+# -----------------------------------------------------------------------------
+[workspace.lints.rust]
+unsafe_code            = "forbid"
+missing_docs           = "warn"
+unused_must_use        = "deny"
+unreachable_pub        = "warn"
+rust_2018_idioms       = { level = "warn", priority = -1 }
+
+# Faz 1 iskeleti: crate'ler ilerideki fazların bağımlılıklarını şimdiden bildirir.
+# Her faz kendi crate'ini doldurdukça bu istisna daraltılır; Faz 8 sonunda "deny".
+[workspace.lints.cargo]
+unused_dependencies = "allow"
+
+[workspace.lints.clippy]
+unwrap_used            = "deny"
+expect_used            = "deny"
+panic                  = "deny"
+todo                   = "deny"
+unimplemented          = "deny"
+unreachable            = "deny"
+dbg_macro              = "deny"
+indexing_slicing       = "warn"
+await_holding_lock     = "deny"
+await_holding_refcell_ref = "deny"
+large_futures          = "warn"
+print_stdout           = "warn"
+print_stderr           = "warn"
+
+# -----------------------------------------------------------------------------
+# Bağımlılıklar (tek doğruluk kaynağı). Crate'ler `x.workspace = true` ile alır.
+# TLS/kripto sağlayıcısı tüm yığında tek: aws-lc-rs (rustls varsayılanı).
+# -----------------------------------------------------------------------------
+[workspace.dependencies]
+# --- İç crate'ler ---
+outlook-core   = { path = "crates/outlook-core" }
+mail-protocols = { path = "crates/mail-protocols" }
+parser-engine  = { path = "crates/parser-engine" }
+storage-sync   = { path = "crates/storage-sync" }
+search-engine  = { path = "crates/search-engine" }
+rules-engine   = { path = "crates/rules-engine" }
+security-vault = { path = "crates/security-vault" }
+pim-core       = { path = "crates/pim-core" }
+# ui-bridge   = { path = "crates/ui-bridge" }       # Faz 8: apps/desktop tüketir
+
+# --- Async runtime ve eşzamanlılık ---
+tokio            = { version = "1.54.2", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "net", "signal"] }
+tokio-util       = { version = "0.7.20", features = ["io", "io-util", "codec", "compat", "rt"] }
+tokio-stream     = { version = "0.1.19", features = ["sync"] }
+futures          = "0.3.34"
+async-trait      = "0.1.92"
+bytes            = "1.12.2"
+pin-project-lite = "0.2.19"
+
+# --- Ağ ve protokoller ---
+async-imap         = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] }
+reqwest            = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "json", "stream", "socks", "charset", "system-proxy", "gzip"] }
+# SMTP istemcisi mail-protocols içinde (akışlı DATA için; lettre iletiyi bütün olarak &[u8] ister).
+# oauth2'nin kendi reqwest 0.12 istemcisi kapalı: AsyncHttpClient'ı reqwest 0.13 üzerinde biz uygularız.
+oauth2             = { version = "5.0.0", default-features = false }
+quick-xml          = { version = "0.42.0", features = ["serialize", "async-tokio"] }
+governor           = "0.10.4"
+http               = "1.6.0"
+base64             = "0.22.1"
+url                = { version = "2.5.9", features = ["serde"] }
+rustls             = { version = "0.23.49", default-features = false, features = ["std", "tls12", "aws_lc_rs", "logging"] }
+tokio-rustls       = { version = "0.26.6", default-features = false, features = ["tls12", "aws_lc_rs"] }
+rustls-native-certs = "0.8.5"
+rustls-pki-types   = { version = "1.16.0", features = ["std"] }
+
+# --- Ayrıştırma, dönüştürme, metin çıkarımı ---
+mail-parser  = "1.0.5"
+mail-builder = "2.0.1"
+icalendar    = { version = "0.17.17", features = ["parser", "chrono-tz"] }
+rrule        = "0.14.0"
+vcard        = "0.6.0"
+ammonia      = "4.2.6"
+html5ever    = "0.40.1"
+encoding_rs  = "0.8.44"
+outlook-pst  = "1.2.0"
+zip          = { version = "9.9.0", default-features = false, features = ["deflate"] }
+pdf-extract  = "0.12.1"
+calamine     = "0.40.0"
+
+# --- Depolama, sıkıştırma, içerik adresleme, arama ---
+sqlx     = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros", "derive", "uuid", "chrono", "json"] }
+# sqlx'in SQLite'ı yerine SQLCipher derlenir (özellik birleştirme). OpenSSL kaynaktan
+# derlenir; sistem kütüphanesine bağımlılık yoktur (Windows/macOS/Linux aynı).
+libsqlite3-sys = { version = "0.40.0", features = ["bundled-sqlcipher-vendored-openssl"] }
+tantivy  = "0.27.0"
+zstd     = "0.14.5"
+sha2     = "0.11.3"
+hmac     = "0.13.0"
+hex      = "0.4.3"
+
+# --- Güvenlik ve kriptografi ---
+aws-lc-rs   = "1.20.0"
+keyring-core = "1.1.0"
+apple-native-keyring-store        = { version = "1.0.3", features = ["keychain"] }
+windows-native-keyring-store      = "1.1.0"
+zbus-secret-service-keyring-store = { version = "1.0.1", features = ["rt-tokio-crypto-rust"] }
+pgp         = "0.22.1"
+cms         = "0.2.3"
+x509-cert   = { version = "0.2.5", default-features = false, features = ["std", "pem"] }   # cms 0.2 ile aynı sürüm (der 0.7)
+der         = { version = "0.7.10", features = ["alloc", "oid", "pem", "std"] }
+spki        = { version = "0.7.3", features = ["alloc"] }
+rand        = "0.8.5"   # rPGP 0.22 RNG arayüzü
+zeroize     = { version = "1.9.2", features = ["derive"] }
+secrecy     = "0.10.3"
+
+# --- Zaman ve kimlikler ---
+chrono    = { version = "0.4.46", default-features = false, features = ["std", "clock", "serde"] }
+chrono-tz = { version = "0.10.4", features = ["serde"] }
+uuid      = { version = "1.29.3", features = ["v7", "serde"] }
+
+# --- Serileştirme, hata yönetimi, gözlemlenebilirlik ---
+serde              = { version = "1.0.230", features = ["derive"] }
+serde_json         = "1.0.157"
+thiserror          = "2.0.21"
+regex              = "1.13.2"
+tracing            = "0.1.44"
+
+# --- Test ---
+mockall   = "0.15.0"
+wiremock  = "0.6.5"
+rcgen     = { version = "0.14.12", default-features = false, features = ["aws_lc_rs", "pem"] }
+tempfile  = "3.27.0"
+proptest  = "1.12.0"
+
+# --- Faz 8 (UI kabuğu) — şimdilik üye yok, sürümler sabit ---
+# anyhow             = "1.0.105"          # yalnız uygulama ikilisi
+# tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
+# tauri       = { version = "2.13.1", features = [] }
+# tauri-build = "2.8.1"
+
+# Bağımlılıkları optimize et (tantivy, zstd, kripto testlerde çok daha hızlı).
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto           = "thin"
+codegen-units = 1
+strip         = "symbols"
+panic         = "unwind"   # spawn_blocking/aktör içindeki beklenmedik panikler süreci düşürmez, JoinError olarak yakalanır

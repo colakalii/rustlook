@@ -1,0 +1,43 @@
+[package]
+name = "storage-sync"
+description = "Çevrimdışı öncelikli depolama: SQLite (WAL) okuma havuzu + tek yazıcı aktör, akış tabanlı şifreli blob deposu, migrasyonlar, komut kuyruğu ve çökme kurtarma."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+outlook-core.workspace = true
+parser-engine.workspace = true
+rules-engine.workspace = true
+sqlx.workspace = true
+libsqlite3-sys.workspace = true
+zstd.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+hex.workspace = true
+zeroize.workspace = true
+aws-lc-rs.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures.workspace = true
+bytes.workspace = true
+pin-project-lite.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tokio-stream.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+tokio.workspace = true

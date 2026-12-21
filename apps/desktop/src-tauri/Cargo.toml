@@ -1,0 +1,57 @@
+[package]
+name = "rustlook"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "Rustlook masaüstü kabuğu: Tauri v2 penceresi + ui-bridge"
+
+# Ana çalışma alanından bağımsız: webkit2gtk (Linux) / WebView2 (Windows)
+# gerektirdiği için CI'da ayrı iş olarak derlenir.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+minisign-verify = "0.3"
+base64 = "0.22"
+fs4 = "0.13"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-single-instance = "2"
+ui-bridge = { path = "../../../crates/ui-bridge" }
+outlook-core = { path = "../../../crates/outlook-core" }
+storage-sync = { path = "../../../crates/storage-sync" }
+search-engine = { path = "../../../crates/search-engine" }
+security-vault = { path = "../../../crates/security-vault" }
+tokio = { version = "1.52", features = ["rt-multi-thread", "macros", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+anyhow = "1.0.105"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "system-proxy", "http2"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 2

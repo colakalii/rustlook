@@ -1,0 +1,47 @@
+[package]
+name = "mail-protocols"
+description = "IMAP4rev1 (IDLE, CONDSTORE/QRESYNC), POP3, SMTP, Microsoft Graph, EWS; OAuth2 PKCE, proxy, özel kök CA, geri çekilme ve hız sınırlama."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+outlook-core.workspace = true
+parser-engine.workspace = true
+async-imap.workspace = true
+reqwest.workspace = true
+oauth2.workspace = true
+http.workspace = true
+governor.workspace = true
+url.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+rustls-native-certs.workspace = true
+rustls-pki-types.workspace = true
+base64.workspace = true
+quick-xml.workspace = true
+aws-lc-rs.workspace = true
+zeroize.workspace = true
+serde.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+bytes.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+wiremock.workspace = true
+rcgen.workspace = true
+tempfile.workspace = true
+storage-sync.workspace = true
+sqlx.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
